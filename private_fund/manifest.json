@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-11-29T11:03:12+08:00",
-  "packagedAt": "2026-11-29T12:51:17+08:00",
-  "runId": "20261129T104047005620_github_publish_25520",
+  "generatedAt": "2026-11-29T22:54:17+08:00",
+  "packagedAt": "2026-11-30T00:13:26+08:00",
+  "runId": "20261129T222407127195_github_publish_24248",
   "pages": [
     "index.html",
     "products.html",
@@ -29,10 +29,10 @@
   },
   "gffundsResearchPublished": false,
   "counts": {
-    "catalogProducts": 16134,
-    "detailFiles": 16134,
+    "catalogProducts": 16137,
+    "detailFiles": 16137,
     "defaultScatterPlottable": 11205,
-    "defaultScatterEvidenceRail": 4929,
+    "defaultScatterEvidenceRail": 4932,
     "sourceProducts": {
       "ciccwm_app": 1060,
       "cmb_private_investment": 2912,
@@ -43,7 +43,7 @@
       "jsfund_highend": 350,
       "ruiyuan_highend": 137,
       "simuwang": 5644,
-      "xueqiu": 1603,
+      "xueqiu": 1606,
       "zocaifu_highend": 83
     },
     "metricDefinitions": 35,
@@ -62,7 +62,7 @@
     "jsfund_highend": 350,
     "ruiyuan_highend": 137,
     "simuwang": 5644,
-    "xueqiu": 1603,
+    "xueqiu": 1606,
     "zocaifu_highend": 83
   },
   "harvestwmPublication": "harvestwm_business_display_20261026_v1",
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-11-29T11:03:12+08:00",
+    "generatedAt": "2026-11-29T22:54:17+08:00",
     "products": 2912,
     "issueCount": 6,
     "issueShare": 0.0020604395604395605,
@@ -92,30 +92,30 @@
     "warning": "同图仅表示公式与尺度统一；格上复权净值、排排网复权收益与广发/嘉实/睿远/招商来源累计净值的费用、分红处理和估值频率未完全统一。累计净值不等同于分红再投资收益；排名仅作分类内研究参考。"
   },
   "allProductMarksContract": {
-    "totalEligible": 16134,
+    "totalEligible": 16137,
     "plottableRule": "selected_x_and_y_are_strict_numeric",
     "missingRule": "every_non_plottable_product_is_rendered_in_evidence_rail"
   },
-  "detailFileCount": 16134,
-  "detailTransportFileCount": 4948,
+  "detailFileCount": 16137,
+  "detailTransportFileCount": 4949,
   "detailBundling": {
     "version": 1,
     "maxProducts": 4,
     "maxGzipBytes": 65536,
     "maxDecodedBytes": 786432,
     "keepIndividualAtBytes": 32768,
-    "bundleFiles": 3673,
-    "bundledProducts": 12269,
+    "bundleFiles": 3674,
+    "bundledProducts": 12272,
     "maxActualGzipBytes": 64824,
     "maxActualDecodedBytes": 761361,
-    "originalDetailFiles": 13544,
-    "detailTransportFiles": 4948,
-    "filesSaved": 8596,
-    "originalColdP50Bytes": 14937,
+    "originalDetailFiles": 13547,
+    "detailTransportFiles": 4949,
+    "filesSaved": 8598,
+    "originalColdP50Bytes": 14936,
     "originalColdP95Bytes": 27074,
     "bundledColdP50Bytes": 50473,
-    "bundledColdP95Bytes": 61924,
-    "extraColdP95Bytes": 46932,
+    "bundledColdP95Bytes": 61919,
+    "extraColdP95Bytes": 46916,
     "maxExtraColdBytes": 58281
   },
   "anonymousDetailBundles": {
@@ -164,43 +164,43 @@
       "maxGzipBytes": 65536,
       "maxDecodedBytes": 786432,
       "keepIndividualAtBytes": 32768,
-      "bundleFiles": 3673,
-      "bundledProducts": 12269,
+      "bundleFiles": 3674,
+      "bundledProducts": 12272,
       "maxActualGzipBytes": 64824,
       "maxActualDecodedBytes": 761361,
-      "originalDetailFiles": 13544,
-      "detailTransportFiles": 4948,
-      "filesSaved": 8596,
-      "originalColdP50Bytes": 14937,
+      "originalDetailFiles": 13547,
+      "detailTransportFiles": 4949,
+      "filesSaved": 8598,
+      "originalColdP50Bytes": 14936,
       "originalColdP95Bytes": 27074,
       "bundledColdP50Bytes": 50473,
-      "bundledColdP95Bytes": 61924,
-      "extraColdP95Bytes": 46932,
+      "bundledColdP95Bytes": 61919,
+      "extraColdP95Bytes": 46916,
       "maxExtraColdBytes": 58281
     },
     "productTransport": {
-      "products": 16134,
-      "bytes": 1812342,
-      "filterBytes": 79051,
-      "extraBytes": 8007055
+      "products": 16137,
+      "bytes": 1812989,
+      "filterBytes": 79041,
+      "extraBytes": 8007186
     },
     "analysisTransport": {
       "version": 2,
-      "products": 16134,
+      "products": 16137,
       "productBuckets": 2048,
-      "startDate": "2026-11-29",
-      "endDate": "2026-12-14"
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-15"
     },
-    "baselineCatalogBytes": 352504656,
-    "baselineCatalogGzipBytes": 40377145,
-    "encodedCatalogBytes": 94380388,
+    "baselineCatalogBytes": 352538899,
+    "baselineCatalogGzipBytes": 40380565,
+    "encodedCatalogBytes": 94389414,
     "routeDataGzipBytes": {
-      "catalog": 13745531,
-      "products": 1812342,
-      "overview": 643246,
-      "peers": 8014956,
-      "detail-index": 4151384,
-      "awards-zone": 599004
+      "catalog": 13747185,
+      "products": 1812989,
+      "overview": 643765,
+      "peers": 8015418,
+      "detail-index": 4151779,
+      "awards-zone": 599097
     }
   },
   "scatterControls": {
