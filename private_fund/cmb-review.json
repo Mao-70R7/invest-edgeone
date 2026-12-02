@@ -1,21 +1,13 @@
 {
   "version": "cmb_display_20260911_v1",
-  "generatedAt": "2026-11-30T03:37:14+08:00",
+  "generatedAt": "2026-12-03T00:25:01+08:00",
   "products": 2912,
-  "issueCount": 6,
-  "issueShare": 0.0020604395604395605,
+  "issueCount": 5,
+  "issueShare": 0.001717032967032967,
   "maxIssueShare": 0.05,
   "incomeCurveProducts": 14,
   "expectedNoHistoryProducts": 0,
   "issues": [
-    {
-      "id": "T17236",
-      "name": "华润信托-鹏扬稳利1期尊享AF号",
-      "company": "华润深国投信托有限公司",
-      "latestNavDate": "2026-11-20",
-      "analysisPointCount": 0,
-      "dataQualityNote": "仅有1个净值日期，尚不足以绘制走势；请核对App可见历史"
-    },
     {
       "id": "T17237",
       "name": "华润信托-鹏扬稳利1期尊享AG号",
