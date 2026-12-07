@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "strategyCount": 2790,
+  "calculatedCount": 2271,
+  "blockedCount": 519,
+  "blockedGroups": {
+    "缺少基金配置": 487,
+    "权重待核验": 5,
+    "信号组合": 18,
+    "测试组合": 9
+  },
+  "allocationBasisCounts": {
+    "latest_observed_current": 1264,
+    "user_confirmed_shared_daily": 78,
+    "user_supplied_robot_model": 8,
+    "official_rebalance_target": 910,
+    "historical_exact": 7,
+    "parent_strategy_reference": 4
+  },
+  "channels": [
+    {
+      "channel": "天天基金/投顾",
+      "total": 1135,
+      "ready": 1100,
+      "缺少基金配置": 9,
+      "权重待核验": 3,
+      "信号组合": 14,
+      "测试组合": 9
+    },
+    {
+      "channel": "且慢/盈米基金",
+      "total": 611,
+      "ready": 608,
+      "缺少基金配置": 2,
+      "权重待核验": 1,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "广发银行发现精彩",
+      "total": 410,
+      "ready": 86,
+      "缺少基金配置": 324,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "广发基金",
+      "total": 168,
+      "ready": 152,
+      "缺少基金配置": 14,
+      "权重待核验": 0,
+      "信号组合": 2,
+      "测试组合": 0
+    },
+    {
+      "channel": "好买基金",
+      "total": 88,
+      "ready": 87,
+      "缺少基金配置": 0,
+      "权重待核验": 1,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "中信建投",
+      "total": 64,
+      "ready": 0,
+      "缺少基金配置": 64,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "广发证券（gfsec_fima）",
+      "total": 60,
+      "ready": 59,
+      "缺少基金配置": 0,
+      "权重待核验": 0,
+      "信号组合": 1,
+      "测试组合": 0
+    },
+    {
+      "channel": "金融街证券",
+      "total": 52,
+      "ready": 52,
+      "缺少基金配置": 0,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "广发证券（gfsec_robot）",
+      "total": 49,
+      "ready": 0,
+      "缺少基金配置": 49,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "中欧财富",
+      "total": 48,
+      "ready": 46,
+      "缺少基金配置": 1,
+      "权重待核验": 0,
+      "信号组合": 1,
+      "测试组合": 0
+    },
+    {
+      "channel": "南方基金",
+      "total": 35,
+      "ready": 35,
+      "缺少基金配置": 0,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "富国基金",
+      "total": 27,
+      "ready": 23,
+      "缺少基金配置": 4,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "华夏财富",
+      "total": 23,
+      "ready": 23,
+      "缺少基金配置": 0,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "汇添富基金/现金宝投顾",
+      "total": 8,
+      "ready": 0,
+      "缺少基金配置": 8,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "招商基金/招财乐投顾",
+      "total": 4,
+      "ready": 0,
+      "缺少基金配置": 4,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "易方达财富/e钱包",
+      "total": 4,
+      "ready": 0,
+      "缺少基金配置": 4,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    },
+    {
+      "channel": "嘉实财富",
+      "total": 4,
+      "ready": 0,
+      "缺少基金配置": 4,
+      "权重待核验": 0,
+      "信号组合": 0,
+      "测试组合": 0
+    }
+  ],
+  "officialAssetsCompleteWithinTolerance": 2206,
+  "officialAssetsIncompleteCount": 65,
+  "f10IncompleteCount": 27,
+  "fundReportTasks": 59,
+  "affectedUniqueFundShares": 59,
+  "modelSnapshotSha256": "2d4925a45057e30617da2a785ea897193ce0332839df6df77b109d13981effe1",
+  "productionAttributionEligible": false,
+  "officialAssetsCompleteTolerancePp": 0.02,
+  "methodology": "按渠道策略ID、基金份额及报告期登记；重复渠道不合并。基金任务按可复用策略数排序，权重跨策略合计仅供排期，不是市场仓位或资产规模。",
+  "boundary": "总资产报告完整只说明资产穿透输入；归因仍须净资产分母、披露时点、真实权重、指数与净值独立验真。",
+  "originalCasesModified": false,
+  "asOf": "2026-12-08",
+  "sourceGeneratedAt": "2026-12-08T04:05:28+08:00",
+  "csvEvidence": {
+    "blocked_strategy_gaps.csv": {
+      "rows": 519,
+      "sha256": "2c9574fca2795168e1124b0c69b9076941175aa69dcc759651b05b996cce7e34"
+    },
+    "fund_asset_report_gaps.csv": {
+      "rows": 59,
+      "sha256": "72c258e042a0c10a1d8148e4084580a1c08bcf26aa0dd1a70dee0b78cf433ad9"
+    },
+    "strategy_report_gaps.csv": {
+      "rows": 65,
+      "sha256": "005108280c97d40c6900b6a256c26bdae9c6bb24bed3a24b88af1db5beb1de5e"
+    }
+  }
+}
