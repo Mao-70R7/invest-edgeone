@@ -4,7 +4,7 @@ import {createHandler} from '../../assistant-runtime/relay.mjs';
 import {createHash} from 'node:crypto';
 import {workerCredential} from '../../assistant-runtime/worker-auth.mjs';
 
-const runtimeRevision='web-only-storage-20261209-v1';
+const runtimeRevision='web-only-storage-20261209-v2';
 
 export async function onRequest({request,env={},clientIp}) {
   const workerAuthorized=createHash('sha256').update(workerCredential(request)).digest('hex')===config.workerTokenSha256;
@@ -20,7 +20,33 @@ export async function onRequest({request,env={},clientIp}) {
   const flags={sdkAvailable:typeof getStore==='function',processProject:!!process.env.PAGES_PROJECT_ID,processCredential:!!process.env.PAGES_BLOB_DEPLOY_CREDENTIAL,contextProject:!!env.PAGES_PROJECT_ID,contextCredential:!!env.PAGES_BLOB_DEPLOY_CREDENTIAL};
   try {
     const store=getStore({name:'tianyan-assistant-v1',consistency:'strong'});
-    if(diagnostics){await store.get('meta/worker',{type:'json',consistency:'strong'});return new Response(JSON.stringify({ok:true,flags,runtimeRevision}),{headers:responseHeaders});}
+    if(diagnostics){
+      const checks={};
+      const check=async(name,fn)=>{
+        try{const value=await fn();checks[name]={ok:true,present:value!=null};return true;}
+        catch(error){
+          const message=String(error.message||'');
+          const xml=tag=>message.match(new RegExp('<'+tag+'>([^<]{1,200})</'+tag+'>'))?.[1];
+          const detail=xml('Message')||'';
+          checks[name]={ok:false,code:error.code||error.name,status:error.statusCode??null,
+            storageCode:xml('Code')?.match(/^[a-zA-Z0-9_]{1,60}$/)?.[0],reason:error.reason,
+            overMetrics:error.overMetrics,requestId:xml('RequestId')?.match(/^[a-zA-Z0-9-]{1,100}$/)?.[0],
+            category:/quota/i.test(detail)?'quota':/denied/i.test(detail)?'denied':/signature/i.test(detail)?'signature':undefined};
+          return false;
+        }
+      };
+      const strong=await check('readHeartbeat',()=>store.get('meta/worker',{type:'json',consistency:'strong'}));
+      if(request.method==='POST'){
+        const key='diagnostics/'+crypto.randomUUID();
+        await check('listHeartbeat',async()=>(await store.list({prefix:'meta/worker',limit:1})).blobs.find(x=>x.key==='meta/worker'));
+        await check('readCachedHeartbeat',()=>store.get('meta/worker',{consistency:'eventual'}));
+        if(await check('writeProbe',()=>store.set(key,'ok',{onlyIfNew:true}))){
+          await check('readProbe',async()=>{if(await store.get(key,{consistency:'strong'})!=='ok')throw Error('probe mismatch');return true;});
+          await check('deleteProbe',()=>store.delete(key));
+        }
+      }
+      return new Response(JSON.stringify({ok:strong,checks,flags,runtimeRevision}),{status:strong?200:503,headers:responseHeaders});
+    }
     const response=await createHandler({...config,mirrorRequired:false},store)(request,{clientIp});
     response.headers.set('X-Tianyan-Assistant-Revision',runtimeRevision);
     return response;
