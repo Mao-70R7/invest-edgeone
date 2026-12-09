@@ -1,1 +1,7 @@
-{"name":"tianyan-assistant-pages","private":true,"dependencies":{"@edgeone/pages-blob":"^0.0.16"}}
+{
+  "name": "tianyan-assistant-pages",
+  "private": true,
+  "dependencies": {
+    "@edgeone/pages-blob": "0.0.21"
+  }
+}

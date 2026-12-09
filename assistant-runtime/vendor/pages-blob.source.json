@@ -1,7 +1,7 @@
 {
   "package": "@edgeone/pages-blob",
-  "version": "0.0.16",
+  "version": "0.0.21",
   "license": "MIT",
-  "source": "https://registry.npmjs.org/@edgeone/pages-blob/-/pages-blob-0.0.16.tgz",
-  "sha256": "63a7c87557f053b122b0f5314aa083cb4fca2f8f89dd649f3574834cf6bacd73"
+  "source": "https://registry.npmjs.org/@edgeone/pages-blob/-/pages-blob-0.0.21.tgz",
+  "sha256": "02d4224f35efa41c6c6ef1beedd92ec259c48132a9e028f3efe4b2c927916409"
 }
