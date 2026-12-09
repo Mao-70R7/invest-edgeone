@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-09T18:59:49+08:00",
-  "packagedAt": "2026-12-09T19:35:33+08:00",
-  "runId": "20261209T185341218486_github_publish_6372",
+  "generatedAt": "2026-12-10T00:56:52+08:00",
+  "packagedAt": "2026-12-10T01:32:44+08:00",
+  "runId": "20261210T005139869798_github_publish_29168",
   "pages": [
     "index.html",
     "products.html",
@@ -24,8 +24,8 @@
     "historyReadyCount": 65,
     "verifiedOneYearMetricCount": 43,
     "fullPortfolioProductCount": 0,
-    "latestPerformanceDate": "2026-12-08",
-    "activeCutoffDate": "2026-11-07"
+    "latestPerformanceDate": "2026-12-09",
+    "activeCutoffDate": "2026-11-08"
   },
   "gffundsResearchPublished": false,
   "counts": {
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-12-09T18:59:49+08:00",
+    "generatedAt": "2026-12-10T00:56:52+08:00",
     "products": 2913,
     "issueCount": 3,
     "issueShare": 0.0010298661174047373,
@@ -104,18 +104,18 @@
     "maxGzipBytes": 65536,
     "maxDecodedBytes": 786432,
     "keepIndividualAtBytes": 32768,
-    "bundleFiles": 3679,
-    "bundledProducts": 12283,
+    "bundleFiles": 3680,
+    "bundledProducts": 12284,
     "maxActualGzipBytes": 65068,
     "maxActualDecodedBytes": 768324,
     "originalDetailFiles": 13558,
     "detailTransportFiles": 4954,
     "filesSaved": 8604,
-    "originalColdP50Bytes": 14982,
+    "originalColdP50Bytes": 14983,
     "originalColdP95Bytes": 27179,
-    "bundledColdP50Bytes": 50561,
+    "bundledColdP50Bytes": 50542,
     "bundledColdP95Bytes": 62008,
-    "extraColdP95Bytes": 47001,
+    "extraColdP95Bytes": 46991,
     "maxExtraColdBytes": 58612
   },
   "anonymousDetailBundles": {
@@ -164,43 +164,43 @@
       "maxGzipBytes": 65536,
       "maxDecodedBytes": 786432,
       "keepIndividualAtBytes": 32768,
-      "bundleFiles": 3679,
-      "bundledProducts": 12283,
+      "bundleFiles": 3680,
+      "bundledProducts": 12284,
       "maxActualGzipBytes": 65068,
       "maxActualDecodedBytes": 768324,
       "originalDetailFiles": 13558,
       "detailTransportFiles": 4954,
       "filesSaved": 8604,
-      "originalColdP50Bytes": 14982,
+      "originalColdP50Bytes": 14983,
       "originalColdP95Bytes": 27179,
-      "bundledColdP50Bytes": 50561,
+      "bundledColdP50Bytes": 50542,
       "bundledColdP95Bytes": 62008,
-      "extraColdP95Bytes": 47001,
+      "extraColdP95Bytes": 46991,
       "maxExtraColdBytes": 58612
     },
     "productTransport": {
       "products": 16149,
-      "bytes": 1809784,
-      "filterBytes": 79051,
-      "extraBytes": 7989665
+      "bytes": 1809605,
+      "filterBytes": 79044,
+      "extraBytes": 7988555
     },
     "analysisTransport": {
       "version": 2,
       "products": 16149,
       "productBuckets": 2048,
-      "startDate": "2026-12-09",
-      "endDate": "2026-12-24"
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-25"
     },
-    "baselineCatalogBytes": 352401875,
-    "baselineCatalogGzipBytes": 40112507,
-    "encodedCatalogBytes": 94099105,
+    "baselineCatalogBytes": 352397645,
+    "baselineCatalogGzipBytes": 40084627,
+    "encodedCatalogBytes": 94104275,
     "routeDataGzipBytes": {
-      "catalog": 13694415,
-      "products": 1809784,
-      "overview": 643973,
-      "peers": 8036801,
-      "detail-index": 4200503,
-      "awards-zone": 598166
+      "catalog": 13693503,
+      "products": 1809605,
+      "overview": 643964,
+      "peers": 8032131,
+      "detail-index": 4200414,
+      "awards-zone": 598203
     }
   },
   "scatterControls": {
