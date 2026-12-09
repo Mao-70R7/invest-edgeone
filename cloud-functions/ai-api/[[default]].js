@@ -4,7 +4,7 @@ import {createHandler} from '../../assistant-runtime/relay.mjs';
 import {createHash} from 'node:crypto';
 import {workerCredential} from '../../assistant-runtime/worker-auth.mjs';
 
-const runtimeRevision='web-idle-20261209-v3';
+const runtimeRevision='web-idle-20261209-v4';
 
 export async function onRequest({request,env={},clientIp}) {
   const workerAuthorized=createHash('sha256').update(workerCredential(request)).digest('hex')===config.workerTokenSha256;

@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4175,
-  "totalBytes": 361506939,
+  "totalBytes": 361507458,
   "files": [
     {
       "path": ".gitattributes",
@@ -131,8 +131,8 @@
     },
     {
       "path": "assistant-runtime/relay.mjs",
-      "size": 19115,
-      "sha256": "bbf3e889b7a34a05ce4370d3d431de30db01663baf7153b051867c86346ee6ad"
+      "size": 19634,
+      "sha256": "3109b6bbd4b0a38e545e9a30108438d6c951b62924bf9963aa539b6f5ca117fa"
     },
     {
       "path": "assistant-runtime/vendor/pages-blob.cjs",
@@ -20867,7 +20867,7 @@
     {
       "path": "cloud-functions/ai-api/[[default]].js",
       "size": 4280,
-      "sha256": "ba8cce6f0418c064bbf292eab5bb27a393e561696ed29925d2c6587692db1700"
+      "sha256": "684ca176cac442b3c98b87447b57d1449f2ba9db53f506e359c9354511b137c0"
     },
     {
       "path": "cloud-functions/package.json",
@@ -20942,7 +20942,7 @@
     {
       "path": "version.json",
       "size": 269,
-      "sha256": "cc6381151abfb53c8e0980ba876833ba60abc7e8e72bb96e94ac216f6094eddf"
+      "sha256": "5b5f8b6cecd30ab866dfe7c4dcfc13b99e6761687aa24c846a5368d7bfd3f809"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -20956,6 +20956,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "web-idle-20261209-v3",
-  "assistantPublishedAt": "2026-12-09T12:26:45+08:00"
+  "assistantBuildId": "web-idle-20261209-v4",
+  "assistantPublishedAt": "2026-12-09T12:28:58+08:00"
 }

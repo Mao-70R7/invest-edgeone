@@ -145,6 +145,11 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         if(path==='/v1/worker/claim' && request.method==='POST'){
           const body=await jsonBody(request);await workerLock(body.worker_id);
           if(mirror)await mirror.drain();
+          // Read the version before listing. A concurrent enqueue then forces another scan.
+          const version=body.queue_hint===true?(await get('meta/queue-version'))||'initial':null;
+          if(version && body.empty_queue_version===version && body.maintenance_due===false){
+            return respond({task:null,empty_queue_version:version});
+          }
           const queue=(await records('queue/')).sort((a,b)=>a.created_at-b.created_at);
           for(const pointer of queue){
             const task=await get(pointer.key);
@@ -162,7 +167,8 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
             const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
             return respond({task:{...task,context}});
           }
-          if(body.maintenance_due!==false)await cleanup();return respond({task:null});
+          if(body.maintenance_due!==false)await cleanup();
+          return respond({task:null,...(!queue.length && version?{empty_queue_version:version}:{})});
         }
         const match=path.match(/^\/v1\/worker\/tasks\/([a-f0-9]{32})(\/files)?$/);
         check(match && request.method==='POST',404,'接口不存在');
@@ -207,7 +213,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         const body=await jsonBody(request,80000),question=String(body.question||'').trim(),client=String(body.client_message_id||'');
         check(question && question.length<=16000 && /^[\w-]{8,100}$/.test(client),400,'问题或提交编号无效');
         const id=digest(session.id+'|'+client).slice(0,32),key=taskKey(session.id,id),existing=await get(key);
-        if(existing){check(existing.question===question,409,'提交编号已用于另一问题');if(existing.status==='queued'){await archive(existing,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:existing.created_at});if(mirror){await mirror.enqueue(existing,'question');await mirror.send(id,'question');}}return respond(await publicTask(existing));}
+        if(existing){check(existing.question===question,409,'提交编号已用于另一问题');if(existing.status==='queued'){await archive(existing,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:existing.created_at});await put('meta/queue-version',nonce());if(mirror){await mirror.enqueue(existing,'question');await mirror.send(id,'question');}}return respond(await publicTask(existing));}
         const active=await get(`active/${session.id}`);
         if(active){const old=await get(taskKey(session.id,active.id));if(old && terminal.has(old.status))await store.delete(`active/${session.id}`);}
         try{await put(`active/${session.id}`,{id,created_at:clock()},{onlyIfNew:true});}
@@ -215,7 +221,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         const task={id,session_id:session.id,question,client_message_id:client,status:'queued',stage:'等待处理',answer:'',result:{},created_at:clock(),attempts:0,visitor:visitor(request,requestContext,session)};
         task.display_ref=reference(task);
         try{
-          await put(key,task,{onlyIfNew:true});await archive(task,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:task.created_at});
+          await put(key,task,{onlyIfNew:true});await archive(task,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:task.created_at});await put('meta/queue-version',nonce());
           if(mirror){await mirror.enqueue(task,'question');await mirror.send(task.id,'question');}
         }catch(error){if(!await get(key))await store.delete(`active/${session.id}`);throw error;}
         return respond(await publicTask(task));
