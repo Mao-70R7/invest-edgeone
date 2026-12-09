@@ -1,21 +1,13 @@
 {
   "version": "cmb_display_20260911_v1",
-  "generatedAt": "2026-12-09T03:51:54+08:00",
-  "products": 2912,
-  "issueCount": 4,
-  "issueShare": 0.0013736263736263737,
+  "generatedAt": "2026-12-09T11:09:22+08:00",
+  "products": 2913,
+  "issueCount": 3,
+  "issueShare": 0.0010298661174047373,
   "maxIssueShare": 0.05,
   "incomeCurveProducts": 14,
   "expectedNoHistoryProducts": 0,
   "issues": [
-    {
-      "id": "T17238",
-      "name": "华润信托-鹏扬稳利1期尊享AH号",
-      "company": "华润深国投信托有限公司",
-      "latestNavDate": "2026-12-02",
-      "analysisPointCount": 0,
-      "dataQualityNote": "仅有1个净值日期，尚不足以绘制走势；请核对App可见历史"
-    },
     {
       "id": "XTEGZ8",
       "name": "相聚芒格B期",
