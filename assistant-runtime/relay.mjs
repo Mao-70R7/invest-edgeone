@@ -35,10 +35,12 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     check(task && same(task.lease,lease) && task.lease_until>clock(),409,'任务连接已更新，请重新获取任务');
     return task;
   };
-  const heartbeat = async owner => {
-    await put('meta/worker',{seen:clock()});
-    const lock=await get('locks/worker');
-    if(lock?.owner===owner)await put('locks/worker',{owner,expires:clock()+60});
+  const online = lock => !!lock && lock.expires > clock()+15;
+  const heartbeat = async (owner, knownLock) => {
+    const lock = knownLock ?? await get('locks/worker');
+    if(lock?.owner===owner && lock.expires>clock() && lock.expires<clock()+48){
+      await put('locks/worker',{owner,expires:clock()+60});
+    }
   };
   // Recover abandoned sessions on visitor requests too: a stopped worker cannot
   // execute claim-time cleanup. Preserve the question and terminal audit record.
@@ -48,7 +50,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     const release=async()=>{if((await get(`active/${sid}`))?.id===lock.id)await store.delete(`active/${sid}`);};
     if(!task){if(clock()-lock.created_at>30)await release();return;}
     if(terminal.has(task.status)){await release();return;}
-    const seen=await get('meta/worker'),offline=!seen || clock()-seen.seen>=45;
+    const offline=!online(await get('locks/worker'));
     const queueExpired=task.status==='queued' && ((offline && clock()-task.created_at>=120) || clock()-task.created_at>=1800);
     const leaseExpired=task.status==='processing' && offline && (task.lease_until||0)<=clock();
     if(!queueExpired && !leaseExpired)return;
@@ -75,7 +77,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       catch(error){if(error.code!=='PRECONDITION_FAILED')throw error;}
       lock=await get('locks/worker');check(lock?.owner===owner,409,'已有监听服务连接');
     }
-    await heartbeat(owner);
+    await heartbeat(owner,lock);
   };
   const cleanup = async () => {
     const last=await get('meta/cleanup');
@@ -108,8 +110,8 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       const path=new URL(request.url).pathname.replace(/^\/ai-api(?=\/)/,'');
       const token=(request.headers.get('authorization')||'').replace(/^Bearer /,'');
       if(path==='/v1/health' && request.method==='GET'){
-        const seen=await get('meta/worker');
-        return respond({ok:true,version:'tianyan-blob-relay-v3-recovery1',presentation_version:1,session_recovery:true,public_access:!!config.publicAccess,feishu_mirror:!!mirror,worker_online:!!seen && clock()-seen.seen<45,queued:(await list('queue/')).length});
+        const lock=await get('locks/worker');
+        return respond({ok:true,version:'tianyan-blob-relay-v3-recovery1',presentation_version:1,session_recovery:true,public_access:!!config.publicAccess,feishu_mirror:!!mirror,worker_online:online(lock),...(new URL(request.url).searchParams.get('view')==='presence'?{}:{queued:(await list('queue/')).length})});
       }
       if(path==='/v1/sessions' && request.method==='POST'){
         const body=await jsonBody(request,80000);
@@ -160,7 +162,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
             const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
             return respond({task:{...task,context}});
           }
-          await cleanup();return respond({task:null});
+          if(body.maintenance_due!==false)await cleanup();return respond({task:null});
         }
         const match=path.match(/^\/v1\/worker\/tasks\/([a-f0-9]{32})(\/files)?$/);
         check(match && request.method==='POST',404,'接口不存在');

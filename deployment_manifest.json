@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4175,
-  "totalBytes": 361506672,
+  "totalBytes": 361506939,
   "files": [
     {
       "path": ".gitattributes",
@@ -131,8 +131,8 @@
     },
     {
       "path": "assistant-runtime/relay.mjs",
-      "size": 18942,
-      "sha256": "13d008619be9ca570057f2122a9dcd7cd9c4164c92ceabb771587ac87e175333"
+      "size": 19115,
+      "sha256": "bbf3e889b7a34a05ce4370d3d431de30db01663baf7153b051867c86346ee6ad"
     },
     {
       "path": "assistant-runtime/vendor/pages-blob.cjs",
@@ -4136,8 +4136,8 @@
     },
     {
       "path": "basic_data/assets/tianyan-assistant.js",
-      "size": 31867,
-      "sha256": "5b71f202b410f765f5708ec6f000fee1c7dc9adc6ea1fdf235563b59a9e5acd4"
+      "size": 31973,
+      "sha256": "b280e4c070282b64b706b6cf3ea8927c1ac8249429f05797547367ef1b1fbf3d"
     },
     {
       "path": "basic_data/assets/tianyan-navigation.css",
@@ -20866,8 +20866,8 @@
     },
     {
       "path": "cloud-functions/ai-api/[[default]].js",
-      "size": 4284,
-      "sha256": "de44b00b41baa30213e1c1ae244e7146fdb4a691649f033203c31815c69fa5cb"
+      "size": 4280,
+      "sha256": "ba8cce6f0418c064bbf292eab5bb27a393e561696ed29925d2c6587692db1700"
     },
     {
       "path": "cloud-functions/package.json",
@@ -20941,8 +20941,8 @@
     },
     {
       "path": "version.json",
-      "size": 277,
-      "sha256": "9bfd99bc42b17ac6e62f5369b7934f49d51025ba7c8e2a0c85d55a59ca367836"
+      "size": 269,
+      "sha256": "cc6381151abfb53c8e0980ba876833ba60abc7e8e72bb96e94ac216f6094eddf"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -20956,6 +20956,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "web-only-storage-20261209-v2",
-  "assistantPublishedAt": "2026-12-09T11:59:34+08:00"
+  "assistantBuildId": "web-idle-20261209-v3",
+  "assistantPublishedAt": "2026-12-09T12:26:45+08:00"
 }

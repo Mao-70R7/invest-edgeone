@@ -99,7 +99,7 @@
     const owner = session;
     if (owner) headers.Authorization = "Bearer " + owner.token;
     if (body) headers["Content-Type"] = "application/json";
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), path === "/v1/health" ? 6000 : 12000);
+    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), path.startsWith("/v1/health") ? 6000 : 12000);
     try {
       const response = await fetch(api + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: controller.signal, cache: "no-store" });
       let value;
@@ -326,12 +326,12 @@
     transcript.scrollTo({top:Math.max(0,target),behavior:"instant"});
   }
   async function refresh() {
-    if (!session || !opened) return;
+    if (!session || !opened || document.hidden) return;
     clearTimeout(timer);
     const owner = session, version = generation, id = ++refreshId;
     const current = () => (!session || session === owner) && generation === version && refreshId === id;
     try {
-      const [list, health] = await Promise.allSettled([request("/v1/tasks"), request("/v1/health")]);
+      const [list, health] = await Promise.allSettled([request("/v1/tasks"), request("/v1/health?view=presence")]);
       if (!current()) return;
       setHealth(health.status === "fulfilled" && health.value.worker_online === true);
       if (list.status === "rejected") throw list.reason;
@@ -341,7 +341,7 @@
       controls(); render(tasks);
       showNotice(workerOnline ? "" : "后台暂不可用，您可以继续编辑问题或点击新对话。服务恢复后重试。");
       state.textContent = workerOnline ? (busy ? "本地助手正在处理，可先编辑下一题或新建对话" : "助手在线 · 可以继续提问") : "后台不在线，请联系mjx启动ai助手服务";
-      if (opened) timer = setTimeout(refresh, activeTasks.length ? 3000 : 15000);
+      if (opened) timer = setTimeout(refresh, activeTasks.length ? 3000 : 60000);
     } catch (error) {
       if (generation !== version || refreshId !== id || (session && session !== owner)) return;
       taskConnectionOk = false; setHealth(false); controls();
@@ -382,7 +382,7 @@
     try {
       await connect(); if (generation !== version) return;
       owner = session;
-      const health = await request("/v1/health"); if (generation !== version || session !== owner) return;
+      const health = await request("/v1/health?view=presence"); if (generation !== version || session !== owner) return;
       setHealth(health.worker_online === true);
       if (!workerOnline) throw new Error("后台暂不可用，本次问题尚未发送，内容已保留。服务恢复后可重试，也可点击新对话。");
       const payload = session.pending && session.pending.question === question ? session.pending : { question, client_message_id: crypto.randomUUID() };
@@ -434,10 +434,10 @@
     else if(state.textContent.startsWith('后台不在线'))state.textContent='助手在线 · 可以继续提问';
   }
   async function checkHealth(){
-    try{const response=await fetch(api+'/v1/health',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)throw Error('health');const health=await response.json();setHealth(health.worker_online===true);}
+    try{const response=await fetch(api+'/v1/health?view=presence',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)throw Error('health');const health=await response.json();setHealth(health.worker_online===true);}
     catch{setHealth(false);}
   }
-  if(api && !previewCrossOriginApi && !mirrorAssistant){checkHealth();setInterval(()=>{if(!document.hidden)checkHealth();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkHealth();});}
+  if(api && !previewCrossOriginApi && !mirrorAssistant){if(!document.hidden)checkHealth();document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);}else if(opened){if(session)refresh();else open();}else{checkHealth();}});}
   else setHealth(false);
   if(mirrorAssistant){workerOnline=null;for(const {trigger,label} of indicators){label.textContent='主站服务';trigger.title='在主站使用 AI 助手';trigger.dataset.online='unknown';}state.textContent='请在主站使用 AI 助手';}
 })();

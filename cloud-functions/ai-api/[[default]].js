@@ -4,7 +4,7 @@ import {createHandler} from '../../assistant-runtime/relay.mjs';
 import {createHash} from 'node:crypto';
 import {workerCredential} from '../../assistant-runtime/worker-auth.mjs';
 
-const runtimeRevision='web-only-storage-20261209-v2';
+const runtimeRevision='web-idle-20261209-v3';
 
 export async function onRequest({request,env={},clientIp}) {
   const workerAuthorized=createHash('sha256').update(workerCredential(request)).digest('hex')===config.workerTokenSha256;
@@ -35,11 +35,11 @@ export async function onRequest({request,env={},clientIp}) {
           return false;
         }
       };
-      const strong=await check('readHeartbeat',()=>store.get('meta/worker',{type:'json',consistency:'strong'}));
+      const strong=await check('readHeartbeat',()=>store.get('locks/worker',{type:'json',consistency:'strong'}));
       if(request.method==='POST'){
         const key='diagnostics/'+crypto.randomUUID();
-        await check('listHeartbeat',async()=>(await store.list({prefix:'meta/worker',limit:1})).blobs.find(x=>x.key==='meta/worker'));
-        await check('readCachedHeartbeat',()=>store.get('meta/worker',{consistency:'eventual'}));
+        await check('listHeartbeat',async()=>(await store.list({prefix:'locks/worker',limit:1})).blobs.find(x=>x.key==='locks/worker'));
+        await check('readCachedHeartbeat',()=>store.get('locks/worker',{consistency:'eventual'}));
         if(await check('writeProbe',()=>store.set(key,'ok',{onlyIfNew:true}))){
           await check('readProbe',async()=>{if(await store.get(key,{consistency:'strong'})!=='ok')throw Error('probe mismatch');return true;});
           await check('deleteProbe',()=>store.delete(key));
