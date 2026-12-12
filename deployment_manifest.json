@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4186,
-  "totalBytes": 362159349,
+  "totalBytes": 362159382,
   "files": [
     {
       "path": ".gitattributes",
@@ -136,8 +136,8 @@
     },
     {
       "path": "assistant-runtime/relay.mjs",
-      "size": 26661,
-      "sha256": "3545397cb4f3add03b4a754af201f360f8c21a3ea53a22e7f9fc314d573761cc"
+      "size": 26694,
+      "sha256": "0fe109772349503434243d651af2e5261c91edb6483df7de51c886e2eae1eb8f"
     },
     {
       "path": "assistant-runtime/vendor/makers-pg.mjs",
@@ -20997,7 +20997,7 @@
     {
       "path": "version.json",
       "size": 399,
-      "sha256": "73a27e14f8defa95e526791f5799a29798d14b68bbadec27f1f7cd378a4d99ef"
+      "sha256": "4c84cd5a8231e6add3168db768d7eb09780da859af0506b6180999f7fd56ae68"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -21011,6 +21011,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "public-holdings-924adeb0632f",
-  "assistantPublishedAt": "2026-12-12T11:01:12+08:00"
+  "assistantBuildId": "web-pg-20261212-v2",
+  "assistantPublishedAt": "2026-12-12T11:02:47+08:00"
 }

@@ -302,7 +302,9 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         const task={id,session_id:session.id,question,client_message_id:client,status:'queued',stage:'等待处理',answer:'',result:{},created_at:clock(),attempts:0,visitor:visitor(request,requestContext,session)};
         task.display_ref=reference(task);
         try{
-          await put(key,task,{onlyIfNew:true});await archive(task,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:task.created_at});await put('meta/queue-version',nonce());
+          await put(key,task,{onlyIfNew:true});
+          await Promise.all([archive(task,'question'),put(`lookup/${id}`,{key})]);
+          await put(`queue/${id}`,{id,key,created_at:task.created_at});await put('meta/queue-version',nonce());
           if(mirror){await mirror.enqueue(task,'question');await mirror.send(task.id,'question');}
         }catch(error){if(!await get(key))await store.delete(`active/${session.id}`);throw error;}
         return respond(await publicTask(task));
