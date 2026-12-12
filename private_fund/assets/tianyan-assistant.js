@@ -253,14 +253,18 @@
       return request("/v1/tasks","POST",payload);
     }
   }
+  const verifiedDownloads = new WeakMap();
   async function download(task, file) {
     try {
       const endpoint=api+"/v1/tasks/"+task.id+"/files/"+file.id;
       const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store"};
       const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
         value=>value.toString(16).padStart(2,"0")).join("");
-      let blob;
-      if (file.transfer==="parts-v1") {
+      const owner=session;
+      if(!owner || owner.expires_at*1000<=Date.now()) throw new Error("会话已过期，请重新连接后下载");
+      const previous=verifiedDownloads.get(owner);
+      let blob=previous && previous.sha===file.sha256 && previous.blob.size===file.size ? previous.blob : null;
+      if (!blob && file.transfer==="parts-v1") {
         async function getPart(index) {
           const response=await fetch(endpoint+"?part="+index,options);
           if(!response.ok) throw new Error("附件分段下载失败，请重试");
@@ -269,23 +273,35 @@
               typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
           return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
         }
-        const first=await getPart(0),chunks=[first.bytes];
-        for(let i=1;i<first.pages;i+=3){
-          const batch=await Promise.all(Array.from({length:Math.min(3,first.pages-i)},(_,j)=>getPart(i+j)));
-          if(batch.some(p=>p.pages!==first.pages)) throw new Error("附件分段数量不一致");
-          chunks.push(...batch.map(p=>p.bytes));
+        let pages=file.pages;
+        const chunks=[];
+        if (!Number.isInteger(pages) || pages<1 || pages>70) {
+          const first=await getPart(0);
+          pages=first.pages; chunks.push(first.bytes);
         }
+        // Start the usual five parts together, then take new work as slots free up.
+        let next=chunks.length;
+        async function fetchNext() {
+          while(next<pages){
+            const i=next++,part=await getPart(i);
+            if(part.pages!==pages) throw new Error("附件分段数量不一致");
+            chunks[i]=part.bytes;
+          }
+        }
+        await Promise.all(Array.from({length:Math.min(5,pages-next)},fetchNext));
         blob=new Blob(chunks);
         if(file.encoding==="gzip") {
           if(await sha256(blob)!==file.wireSha256) throw new Error("附件传输校验失败，请重试");
           blob=await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
         }
-      } else {
+      } else if (!blob) {
         const response=await fetch(endpoint,options);
         if(!response.ok) throw new Error("附件尚未就绪或访问已过期");
         blob=await response.blob();
       }
       if(blob.size!==file.size || await sha256(blob)!==file.sha256) throw new Error("附件校验失败，请重试");
+      if(session!==owner || owner.expires_at*1000<=Date.now()) throw new Error("会话已变更，请重新下载");
+      verifiedDownloads.set(owner,{sha:file.sha256,blob});
       const url = URL.createObjectURL(blob); const link = el("a"); link.href = url; link.download = file.name;
       document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
     } catch (error) { showNotice(error.message); }

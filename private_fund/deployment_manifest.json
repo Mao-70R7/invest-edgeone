@@ -7,7 +7,7 @@
     "productCount": 16149,
     "detailFileCount": 16149,
     "fileCountExcludingManifest": 7577,
-    "totalBytesExcludingManifest": 378128553,
+    "totalBytesExcludingManifest": 378129393,
     "rawDetailBytes": 2284953859,
     "compressedDetailBytes": 262202079,
     "maxCompressedDetailBytes": 546917
@@ -155,13 +155,13 @@
     },
     {
       "path": "assets/tianyan-assistant.js",
-      "size": 30193,
-      "sha256": "f8e9a301ea2ff9ad859bc8a5b2fca744e0cde963e73ab07d924ffb617854b35d"
+      "size": 31033,
+      "sha256": "400ff0ae2d07cb8ae06282e2ce84d8f7eb1594cde8707fa8a98df079d234eb59"
     },
     {
       "path": "awards.html",
       "size": 152827,
-      "sha256": "dccc75a1543718e5f06be594903b44ba242b59b7ff287eae80564cdd1409b3e4"
+      "sha256": "5b70d1fc61ec0f83ae4bcbbb3a1e5b3a9bd8a89f3a51090e44301120e8e5c637"
     },
     {
       "path": "cmb-review.json",
@@ -37841,22 +37841,22 @@
     {
       "path": "detail.html",
       "size": 181697,
-      "sha256": "392d7f33f42257cb58aac6e221c64401b5beb30213cd761b165a3b9a2cd4209a"
+      "sha256": "1f0d4a9fcd879cf7b16d6d427331f7bd2e5876ec2f42665bba942d3df16e52c5"
     },
     {
       "path": "gffunds-manager.html",
       "size": 122787,
-      "sha256": "9edda192c56c57e2e675452ea5c6950ba12d5fffe9b76bc620f3af26f9c4aa4e"
+      "sha256": "a53d69594487e8fa3fc80ccdd36c8ca9a376202966d00594c08f69c934da06aa"
     },
     {
       "path": "gffunds.html",
       "size": 122737,
-      "sha256": "0c70dfe5e2feeff730b3a4d086f97916117d9f7dc77bbbd9b4c1a78f44d112eb"
+      "sha256": "4e77172e886121b2ad1099cf1d47e88def95218866dd134e1297409490172d82"
     },
     {
       "path": "index.html",
       "size": 189714,
-      "sha256": "0084514953f1418cc28c6adefb35304e554c8f9769a370f59426347ad3912809"
+      "sha256": "4923efb55541677bcf75e8ade19537c179876e1558cecc2db47b07fbf901d843"
     },
     {
       "path": "manifest.js",
@@ -37881,7 +37881,7 @@
     {
       "path": "products.html",
       "size": 5933,
-      "sha256": "2584025bc4f15386d5dd0191177ba17eb64338de49ebda56700eccf4dbf2d51b"
+      "sha256": "a62c90d6edcb4db31c8f0216f91125ea2c8bf2bc23cb446603bdd3fee847d7ef"
     },
     {
       "path": "reports.html",
