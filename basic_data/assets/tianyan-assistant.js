@@ -405,7 +405,7 @@
           if (/^(?:请问)?(?:你能做啥|你能做什么|你有什么能力|帮助|怎么免费使用|有哪些免费功能)[？?！!。\s]*$/.test(question)) {
             reply = {answer:"**网页可免费查询公开持仓**\n可以按基金类别查看持仓策略数排名，也可用六位基金代码查看持有策略名单。结果附披露日期和可点击的名单。\n例如「哪些债券基金被策略持有次数最多，给出前五」或「哪些投顾策略持有005562」。\n私募导出、多条件筛选和开放式分析需要连接完整助手。"};
           } else {
-            const module = await import("/basic_data/assets/tianyan-public-holdings.mjs?v=1");
+            const module = await import("/basic_data/assets/tianyan-public-holdings.js?v=1");
             const plan = module.parse(question);
             if (plan) reply = await module.answer(plan);
           }
