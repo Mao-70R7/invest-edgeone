@@ -5,7 +5,7 @@ import {createHandler} from '../../assistant-runtime/relay.mjs';
 import {createHash, randomUUID} from 'node:crypto';
 import {workerCredential} from '../../assistant-runtime/worker-auth.mjs';
 
-const runtimeRevision = 'web-pg-20261212-v5';
+const runtimeRevision = 'web-pg-20261212-v6';
 export async function onRequest({request, env = {}, clientIp}) {
   const headers = {'Content-Type':'application/json', 'Cache-Control':'no-store', 'X-Tianyan-Assistant-Revision':runtimeRevision};
   const reply = (body, status) => new Response(JSON.stringify(body), {status, headers});

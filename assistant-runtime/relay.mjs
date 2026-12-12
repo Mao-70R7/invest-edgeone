@@ -8,6 +8,8 @@ import {publicPresentation} from './presentation.mjs';
 const terminal = new Set(['answer','clarification','rejected','failed']);
 const digest = value => createHash('sha256').update(value).digest('hex');
 const nonce = () => randomBytes(16).toString('hex');
+// Only use a single JSON response when it fits within one proven download page.
+const singleResponseLimit = 768 * 1024;
 class ApiError extends Error { constructor(status,message){super(message);this.status=status;} }
 const check = (condition,status,message) => {if(!condition)throw new ApiError(status,message);};
 const same = (a,b) => typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -27,7 +29,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
   const publicFile = file => {
     const {storageKey,...meta}=file;
     return store.downloadPart ? {...meta,transfer:'parts-v1',
-      ...(meta.wireSize>0 && meta.wireSize<=3800*1024?{bundle:true}:{}),
+      ...(meta.wireSize>0 && meta.wireSize<=singleResponseLimit?{bundle:true}:{}),
       ...(store.downloadPageCount && meta.wireSize?{pages:store.downloadPageCount(meta.wireSize)}:{})} : meta;
   };
   const archive=async(task,phase)=>{
@@ -377,7 +379,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       check(file && terminal.has(task.status),404,'附件尚未就绪');
       const fileKey=file.storageKey || `files/${task.id}/${file.id}`;
       if (new URL(request.url).searchParams.get('bundle')==='1'){
-        check(store.downloadPart && file.wireSize>0 && file.wireSize<=3800*1024,400,'本附件须分段下载');
+        check(store.downloadPart && file.wireSize>0 && file.wireSize<=singleResponseLimit,400,'本附件须分段下载');
         const bytes=await store.get(fileKey,{type:'arrayBuffer',consistency:'strong'});
         check(bytes && bytes.byteLength===file.wireSize && same(digest(Buffer.from(bytes)),file.wireSha256||file.sha256),409,'附件传输校验失败');
         // Remain below the provider response ceiling even after base64 encoding.

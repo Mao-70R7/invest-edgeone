@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4189,
-  "totalBytes": 362284563,
+  "totalBytes": 362284706,
   "files": [
     {
       "path": ".gitattributes",
@@ -136,8 +136,8 @@
     },
     {
       "path": "assistant-runtime/relay.mjs",
-      "size": 31196,
-      "sha256": "3e1e7984877fd7c2222a2d54b9e14103bfa03240f0f3c7f5769605934138d7cd"
+      "size": 31339,
+      "sha256": "d0c1b3213da0b2246cbcd06ae713e860275d3d26c3f7725cba78ee72942b2190"
     },
     {
       "path": "assistant-runtime/vendor/makers-pg.mjs",
@@ -20937,7 +20937,7 @@
     {
       "path": "cloud-functions/ai-api/[[default]].js",
       "size": 2422,
-      "sha256": "11851ac07c388f31d3a367b1fe52b9bcbb2ca69088c62616d45373f4c8adfab3"
+      "sha256": "125a962be30c1f61d5c2ec3c191e75dc3fad8d57f47c87a707a251c797f4e1a2"
     },
     {
       "path": "cloud-functions/package.json",
@@ -21012,7 +21012,7 @@
     {
       "path": "version.json",
       "size": 399,
-      "sha256": "c886a49d07b0d947eefd26548531fdd92a4e0e2f1ba97807eca36a98e3503e4e"
+      "sha256": "96411a69188721bb56a32a1df6b2a96263990da3ca9b3242afa2f442e26d1812"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -21026,6 +21026,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "web-pg-20261212-v5",
-  "assistantPublishedAt": "2026-12-12T11:49:31+08:00"
+  "assistantBuildId": "web-pg-20261212-v6",
+  "assistantPublishedAt": "2026-12-12T11:55:58+08:00"
 }
