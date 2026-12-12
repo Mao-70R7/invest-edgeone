@@ -40,6 +40,27 @@ export function createPostgresStore(client) {
       if (record.format !== 'json') throw new Error('记录格式错误');
       return record.data;
     },
+    async downloadPart(key,page) {
+      const record=await rpc('get',key);
+      if (!record) return null;
+      if (record.format==='base64') {
+        if (page!==0) return null;
+        return {page,pages:1,data:record.data};
+      }
+      if (record.format!=='parts' || record.size>50*1024*1024 ||
+          record.count!==Math.ceil(record.size/partSize)) throw new Error('附件格式错误');
+      const perPage=3, pages=Math.ceil(record.count/perPage);
+      if (page>=pages) return null;
+      const parts=await inBatches(Math.min(perPage,record.count-page*perPage),async j=>{
+        const index=page*perPage+j;
+        const value=await rpc('get',key+'/part/'+index);
+        if(value?.format!=='base64') throw new Error('缺少附件分片');
+        const bytes=Buffer.from(value.data,'base64');
+        if(bytes.length!==Math.min(partSize,record.size-index*partSize)) throw new Error('附件分片不完整');
+        return bytes;
+      });
+      return {page,pages,data:Buffer.concat(parts).toString('base64')};
+    },
     async setJSON(key, value, options = {}) {
       const inserted = await rpc(options.onlyIfNew ? 'insert' : 'set', key, {val:{format:'json',data:value}});
       if (options.onlyIfNew && inserted !== true) {

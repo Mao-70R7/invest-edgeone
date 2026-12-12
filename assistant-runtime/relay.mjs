@@ -30,7 +30,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     check(task,404,'未找到本会话的任务');
     const {id,question,status,stage,answer,result,client_message_id,created_at}=task;
     return {id,question,status,stage,answer,result,client_message_id,created_at,
-      attachments:terminal.has(status)?await records(`filemeta/${id}/`):[]};
+      attachments:terminal.has(status)?(await records(`filemeta/${id}/`)).map(f=>store.downloadPart?{...f,transfer:'parts-v1'}:f):[]};
   };
   const requireLease = async (id,lease) => {
     const task=await taskById(id);
@@ -198,7 +198,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
             Object.assign(task,{status:'processing',stage:'核对问题范围',lease:nonce(),lease_until:clock()+600,owner:body.worker_id,attempts:(task.attempts||0)+1});
             await put(pointer.key,task);
             const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
-            return respond({task:{...task,context,attachment_transport:'gzip-v1'}});
+            return respond({task:{...task,context,attachment_transport:'gzip-v1',multipart_upload:true}});
           }
           if(body.maintenance_due!==false)await cleanup();
           return respond({task:null,...(!queue.length && version?{empty_queue_version:version}:{})});
@@ -209,7 +209,36 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
           const task=await requireLease(match[1],request.headers.get('x-task-lease'));
           const kind=request.headers.get('x-file-kind'), encoded=request.headers.get('x-file-encoding') || 'identity';
           check(['png','xlsx','xls'].includes(kind) && ['identity','gzip'].includes(encoded),400,'附件类型或编码无效');
-          const wire=Buffer.from(await request.arrayBuffer());
+          const expectedSha=request.headers.get('x-file-sha256');
+          check(/^[a-f0-9]{64}$/.test(expectedSha||''),400,'附件指纹无效');
+          const countHeader=request.headers.get('x-file-parts');
+          let wire=Buffer.from(await request.arrayBuffer()), staged=[];
+          if(countHeader!==null){
+            const count=Number(countHeader), total=Number(request.headers.get('x-file-wire-size'));
+            const partSize=1024*1024;
+            check(Number.isSafeInteger(total) && total>0 && total<=50*1024*1024 && count===Math.ceil(total/partSize),400,'附件分片数量无效');
+            const prefix=`files/${task.id}/staging/${expectedSha}/`;
+            const section=request.headers.get('x-file-part');
+            if(section!==null) {
+              const i=Number(section);
+              check(Number.isInteger(i) && i>=0 && i<count && wire.length===Math.min(partSize,total-i*partSize) &&
+                  same(digest(wire),request.headers.get('x-file-part-sha256')),400,'上传分片校验失败');
+              await store.set(prefix+i,wire.buffer.slice(wire.byteOffset,wire.byteOffset+wire.byteLength));
+              return respond({part:i});
+            }
+            check(wire.length===0,400,'附件分片合并请求无效');
+            const done=await get(`filemeta/${task.id}/${digest(task.id+'|'+expectedSha).slice(0,32)}`);
+            if(done) return respond({id:done.id});
+            staged=Array.from({length:count},(_,i)=>prefix+i);
+            const segments=[];
+            for(let i=0;i<count;i+=3){
+              const group=await Promise.all(staged.slice(i,i+3).map(k=>store.get(k,{type:'arrayBuffer'})));
+              check(group.every(Boolean),409,'附件分片未全部送达');
+              segments.push(...group.map(b=>Buffer.from(b)));
+            }
+            wire=Buffer.concat(segments);
+            check(wire.length===total,400,'附件合并长度不符');
+          }
           let data=wire;
           if(encoded==='gzip'){
             try { data=gunzipSync(wire,{maxOutputLength:50*1024*1024}); }
@@ -231,6 +260,11 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
           await store.set(`files/${task.id}/${id}`,wire.buffer.slice(wire.byteOffset,wire.byteOffset+wire.byteLength));
           await put(`filemeta/${task.id}/${id}`,{id,name,kind,size:data.length,sha256:sha,
             ...(encoded==='gzip'?{encoding:encoded,wireSha256:digest(wire)}:{})});
+          if(staged.length){
+            // The durable verified file is already committed; cleanup can resume with task expiry.
+            const stale=await list(`files/${task.id}/staging/${sha}/`);
+            for(let i=0;i<stale.length;i+=4)await Promise.all(stale.slice(i,i+4).map(row=>store.delete(row.key)));
+          }
           return respond({id});
         }
         const body=await jsonBody(request),task=await requireLease(match[1],body.lease);
@@ -278,7 +312,15 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       const task=await get(taskKey(session.id,match[1]));check(task,404,'未找到本会话的任务');
       if(!match[2])return respond(await publicTask(task));
       const file=await get(`filemeta/${task.id}/${match[2]}`);check(file && terminal.has(task.status),404,'附件尚未就绪');
-      const data=await store.get(`files/${task.id}/${file.id}`,{type:'arrayBuffer',consistency:'strong'});
+      const fileKey=`files/${task.id}/${file.id}`;
+      const part=new URL(request.url).searchParams.get('part');
+      if (part!==null) {
+        check(store.downloadPart && /^(0|[1-9][0-9]{0,2})$/.test(part),400,'下载分片号无效');
+        const slice=await store.downloadPart(fileKey,Number(part));
+        check(slice,404,'附件分片不存在');
+        return respond(slice);
+      }
+      const data=await store.get(fileKey,{type:'arrayBuffer',consistency:'strong'});
       const packed=file.encoding==='gzip';
       check(data && (packed || data.byteLength===file.size) && same(digest(Buffer.from(data)),packed?file.wireSha256:file.sha256),409,'附件文件校验失败');
       const mime={png:'image/png',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
