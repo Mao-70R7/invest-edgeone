@@ -276,12 +276,37 @@
   }
   async function download(task, file) {
     try {
-      const response = await fetch(api + "/v1/tasks/" + task.id + "/files/" + file.id, { headers: { Authorization: "Bearer " + session.token }, cache: "no-store" });
-      if (!response.ok) throw new Error("附件尚未就绪或访问已过期");
-      const blob = await response.blob();
-      if (blob.size !== file.size) throw new Error("附件下载不完整，请重试");
-      const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
-      if (Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("") !== file.sha256) throw new Error("附件校验失败，请重试");
+      const endpoint=api+"/v1/tasks/"+task.id+"/files/"+file.id;
+      const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store"};
+      const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
+        value=>value.toString(16).padStart(2,"0")).join("");
+      let blob;
+      if (file.transfer==="parts-v1") {
+        async function getPart(index) {
+          const response=await fetch(endpoint+"?part="+index,options);
+          if(!response.ok) throw new Error("附件分段下载失败，请重试");
+          const item=await response.json();
+          if(item.page!==index || !Number.isInteger(item.pages) || item.pages<1 || item.pages>70 ||
+              typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
+          return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
+        }
+        const first=await getPart(0),chunks=[first.bytes];
+        for(let i=1;i<first.pages;i+=3){
+          const batch=await Promise.all(Array.from({length:Math.min(3,first.pages-i)},(_,j)=>getPart(i+j)));
+          if(batch.some(p=>p.pages!==first.pages)) throw new Error("附件分段数量不一致");
+          chunks.push(...batch.map(p=>p.bytes));
+        }
+        blob=new Blob(chunks);
+        if(file.encoding==="gzip") {
+          if(await sha256(blob)!==file.wireSha256) throw new Error("附件传输校验失败，请重试");
+          blob=await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+        }
+      } else {
+        const response=await fetch(endpoint,options);
+        if(!response.ok) throw new Error("附件尚未就绪或访问已过期");
+        blob=await response.blob();
+      }
+      if(blob.size!==file.size || await sha256(blob)!==file.sha256) throw new Error("附件校验失败，请重试");
       const url = URL.createObjectURL(blob); const link = el("a"); link.href = url; link.download = file.name;
       document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
     } catch (error) { showNotice(error.message); }
