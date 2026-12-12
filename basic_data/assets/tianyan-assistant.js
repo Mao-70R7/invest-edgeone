@@ -8,7 +8,7 @@
   const previewCrossOriginApi = localPreview && api && new URL(api, location.href).origin !== location.origin;
   const mirrorAssistant = !localPreview && api && new URL(api, location.href).origin !== location.origin;
   const publicEnabled = !mirrorAssistant && !privateMode && location.protocol === "https:" && location.hostname === "gfinvest.site" && location.pathname.startsWith("/basic_data/");
-  const publicState = "公开持仓可直接查询 · 完整分析按需连接";
+  const publicState = "公开持仓可免费查 · 只用免费模式时，请在问题前加“免费查询”";
   const publicKey = "tianyan_public_answers_v1";
   let publicTasks = [], cloudTasks = [];
   if (publicEnabled) {
@@ -397,16 +397,17 @@
     const version = generation, question = input.value.trim();
     submitting = true; controls(); clearTimeout(timer); ++refreshId;
     let owner = null;
-    let publicReadFailed = false;
     try {
-      if (publicEnabled && /基金|持仓|持有|帮助|能力|免费|能做/.test(question)) {
+      const prefix = publicEnabled && /^(?:免费查询|只用免费模式)[\s：:]*/.exec(question);
+      const query = prefix ? question.slice(prefix[0].length).trim() : question;
+      if (publicEnabled && (prefix || /基金|持仓|持有|帮助|能力|免费|能做/.test(query))) {
         try {
           let reply;
-          if (/^(?:请问)?(?:你能做啥|你能做什么|你有什么能力|帮助|怎么免费使用|有哪些免费功能)[？?！!。\s]*$/.test(question)) {
+          if (!query || /^(?:请问)?(?:你能做啥|你能做什么|你有什么能力|帮助|怎么免费使用|有哪些免费功能)[？?！!。\s]*$/.test(query)) {
             reply = {answer:"**网页可免费查询公开持仓**\n可以按基金类别查看持仓策略数排名，也可用六位基金代码查看持有策略名单。结果附披露日期和可点击的名单。\n例如「哪些债券基金被策略持有次数最多，给出前五」或「哪些投顾策略持有005562」。\n私募导出、多条件筛选和开放式分析需要连接完整助手。"};
           } else {
-            const module = await import("/basic_data/assets/tianyan-public-holdings.js?v=1");
-            const plan = module.parse(question);
+            const module = await import("/basic_data/assets/tianyan-public-holdings.js?v=2");
+            const plan = module.parse(query);
             if (plan) reply = await module.answer(plan);
           }
           if (reply) {
@@ -416,14 +417,21 @@
             if (input.value.trim() === question) input.value = "";
             return;
           }
-        } catch (_) { publicReadFailed = true; }
+        } catch (_) {
+          if (generation === version) showNotice("公开持仓暂时无法读取，问题已保留。请稍后重试。");
+          return;
+        }
         if (generation !== version) return;
+        if (prefix) {
+          showNotice("免费查询支持按基金类别排持仓策略数，或按六位基金代码查持有策略。这道题的条件超出公开查询范围，原问题已保留。");
+          return;
+        }
       }
-      await connect(); if (generation !== version) return;
-      owner = session;
-      const health = await request("/v1/health?view=presence"); if (generation !== version || session !== owner) return;
+      const health = await request("/v1/health?view=presence"); if (generation !== version) return;
       setHealth(health.worker_online === true);
       if (!workerOnline) throw new Error("后台暂不可用，本次问题尚未发送，内容已保留。服务恢复后可重试，也可点击新对话。");
+      await connect(); if (generation !== version) return;
+      owner = session;
       const payload = session.pending && session.pending.question === question ? session.pending : { question, client_message_id: crypto.randomUUID() };
       session.pending = payload; persist();
       const task = await request("/v1/tasks", "POST", payload);
@@ -435,7 +443,7 @@
     } catch (error) {
       if (generation !== version || (owner && session && owner !== session)) return;
       taskConnectionOk = false; setHealth(false);
-      showNotice(publicEnabled ? (publicReadFailed ? "本批公开持仓暂时无法读取，完整分析也暂时离线。问题已保留，可重试。" : "这道题需要完整分析，当前中转暂时不可用。问题已保留，可重试或另提公开持仓问题。") : error.message);
+      showNotice(publicEnabled && !workerOnline && !owner ? "这道题需要完整分析，当前中转暂时不可用。问题已保留，可重试或另提公开持仓问题。" : error.message);
     } finally {
       if (generation === version) { submitting = false; controls(); }
     }

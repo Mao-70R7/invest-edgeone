@@ -76,8 +76,8 @@
     "preservedPublishFileCount": 82,
     "preservedPublishBytes": 12844857
   },
-  "fileCount": 4180,
-  "totalBytes": 362031689,
+  "fileCount": 4181,
+  "totalBytes": 362067539,
   "files": [
     {
       "path": ".gitattributes",
@@ -4136,8 +4136,8 @@
     },
     {
       "path": "basic_data/assets/tianyan-assistant.js",
-      "size": 34974,
-      "sha256": "7562674983faebd0ead0ec16f90bab41144d31e5a5776014de0a13d602fee16f"
+      "size": 35412,
+      "sha256": "528e41cf92912c8a39e8928cf7e1598b692be8e67c8ebd7775ddc4decaeb6e66"
     },
     {
       "path": "basic_data/assets/tianyan-navigation.css",
@@ -4232,7 +4232,7 @@
     {
       "path": "basic_data/compare.html",
       "size": 3136,
-      "sha256": "148a2f471dbd431acef17324c0f1596d866cf4145019881af31c32b54c623fc7"
+      "sha256": "4a7427d8f635e0cf51e2e69c7a23dbf87f96f0c4ba826e523ab590f51ab27493"
     },
     {
       "path": "basic_data/data/assistant-public-holdings.json",
@@ -19462,72 +19462,72 @@
     {
       "path": "basic_data/institutions.html",
       "size": 3120,
-      "sha256": "6151015717bf01232182a5b7584054e912a4f5ded7903a25d9399d29b18e4f90"
+      "sha256": "685795a22501847488725c8e31142e47472cc8f494f1776981dbb515910a1a40"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202512.html",
       "size": 206986,
-      "sha256": "a90ddec8bc8937c462634a2a6c39514bf4be0e9898bd8edfcbe38942519f1d9e"
+      "sha256": "33f80843f6065f9425dcaf5962b15ff0f6928773f326d2dd9641602b3f9ed210"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202601.html",
       "size": 192089,
-      "sha256": "b9f193af60bbb85cad1d00fe5c77fce3d6c02aeef2c88ab82c1ac797bb41ed3b"
+      "sha256": "1823bbc7709bb8417ef00b6e1537dee9a87d07504637aaee2c702df301baf864"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202602.html",
       "size": 194825,
-      "sha256": "73414cdf44cf954ac718cb43bcee5448ddc616d38bb12e086133d3996c849f17"
+      "sha256": "78f0795eb91cf666f2b3c2244ab6c3e2f108e83ee8cc47c35c2e3e876b7df9d4"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202603.html",
       "size": 222026,
-      "sha256": "62c1a2e410d2b74d562fcfb69c25dc3d50f4c268f1a18737d36374d702d45e56"
+      "sha256": "b9bdb070a685bb60ed7e6fa65342f805dc3b51f6177bcd2f89f1cb9641ac07ec"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202604.html",
       "size": 199742,
-      "sha256": "300bbc91c593952d2a5805058c61b12b8e06e5bd8ca050a87a48fe11d0bc0c3d"
+      "sha256": "16446e7329ae9ed4bfc19a72588c2467130d7786f3ca0731d1db8cb48c928076"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202605.html",
       "size": 190883,
-      "sha256": "fd9df490693b474f6c1eb13c50e44aff2c3bf9f648e83aaeeea8c881d2e78a93"
+      "sha256": "3ba08349ef36cbf97b4cef3a5b498a4b920db18b57b14d999ba4825ef51bd7da"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202606.html",
       "size": 238680,
-      "sha256": "5731cd482c9eec4b723dc2ddd534d8a8a76c535f4c4037c88da0ab2590e20707"
+      "sha256": "6c92bf5887a396e3b645392db728e4968cfebc067439472527bfa11501bafd9e"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202607.html",
       "size": 195984,
-      "sha256": "79a0d5f66b3d40f2a1785b3a57f350c5c24ed448953caba20414ff500673f9c6"
+      "sha256": "3ed4e52fc0dbe263bcfa04058b0afcef90080d7cb05ae9311471fe63b8ef6440"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202608.html",
       "size": 208630,
-      "sha256": "44fe9e921101d226c0100c3edb2114c70fb8d6aab931ce7934f7c94cde4d47d0"
+      "sha256": "a002e381e1fb8ffe8245f50c366ba27cf253338753fe46df73917dea096ff286"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202609.html",
       "size": 178412,
-      "sha256": "26658e046a5058db09f8a30bc03036adc631a10ecd562811d5f4b94bc0b414c4"
+      "sha256": "91a19753894aa3126f9a533cd65f9a1dc4d3a246072703c7c7d785f6eb61174f"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202610.html",
       "size": 175050,
-      "sha256": "333521dad7c5ee821e899967b4a0ca1c1a31515142c1b2a9dd0b50208de0478d"
+      "sha256": "84cf5f5b99dc532d7eb7dec5206b8a01a67d26a3354b6c95ff4d185586180132"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202611.html",
       "size": 181339,
-      "sha256": "77c39e992116fb605ec4f74947b8039c82485338385c2bab753df60119a89a46"
+      "sha256": "350a4c8de8d38cd53be50bcbf27c70f44e35e60735d935f2be4ca976e9b85300"
     },
     {
       "path": "basic_data/monthly-rebalance-report.html",
       "size": 181339,
-      "sha256": "77c39e992116fb605ec4f74947b8039c82485338385c2bab753df60119a89a46"
+      "sha256": "350a4c8de8d38cd53be50bcbf27c70f44e35e60735d935f2be4ca976e9b85300"
     },
     {
       "path": "basic_data/performance-static/basic-common.4c721e9bf578f6b2b84a.js",
@@ -20845,6 +20845,11 @@
       "sha256": "b7be37d7554ccb3f6c20f59661597cbe246f0c8a78535e6ff4a5d97a9744aa08"
     },
     {
+      "path": "basic_data/performance-static/tianyan-assistant.528e41cf92912c8a39e8.js",
+      "size": 35412,
+      "sha256": "528e41cf92912c8a39e8928cf7e1598b692be8e67c8ebd7775ddc4decaeb6e66"
+    },
+    {
       "path": "basic_data/performance-static/tianyan-assistant.5b71f202b410f765f570.js",
       "size": 31867,
       "sha256": "5b71f202b410f765f5708ec6f000fee1c7dc9adc6ea1fdf235563b59a9e5acd4"
@@ -20877,17 +20882,17 @@
     {
       "path": "basic_data/strategies.html",
       "size": 3069,
-      "sha256": "fd9e0eb8cf9171e5c27b1e82a94c68e860b84fa999604c00a6f17646c101ed83"
+      "sha256": "dffb9b8cf1ee1fd43ce00d97f621a1057da02a928d7266711dc8db9604f53303"
     },
     {
       "path": "basic_data/strategy-lookthrough.html",
       "size": 1409469,
-      "sha256": "af6cc8c629c88be25124b902624325540bf4f6114c076ecbbe03c4b595b27e4a"
+      "sha256": "002a17010c39d1e1e00777d97ecff6d644b40de7dddf601fd2cb23e6cfc51320"
     },
     {
       "path": "basic_data/strategy.html",
       "size": 21567,
-      "sha256": "d54b0c0e30146747dcc55a712f13decaad17d9b2f62d9d56c7dfa8a7de0af2e7"
+      "sha256": "363e97d93816d4dcfa362f837f9a402ffe793d5ae2315a9399f6bced2b17cc09"
     },
     {
       "path": "cloud-functions/ai-api/[[default]].js",
@@ -20981,6 +20986,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "public-holdings-7562674983fa",
-  "assistantPublishedAt": "2026-12-12T10:03:11+08:00"
+  "assistantBuildId": "public-holdings-528e41cf9291",
+  "assistantPublishedAt": "2026-12-12T10:06:04+08:00"
 }
