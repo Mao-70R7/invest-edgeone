@@ -257,50 +257,81 @@
   async function download(task, file) {
     try {
       const endpoint=api+"/v1/tasks/"+task.id+"/files/"+file.id;
-      const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"};
-      const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
-        value=>value.toString(16).padStart(2,"0")).join("");
       const owner=session;
       if(!owner || owner.expires_at*1000<=Date.now()) throw new Error("会话已过期，请重新连接后下载");
+      const options={headers:{Authorization:"Bearer "+owner.token},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"};
+      const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
+        value=>value.toString(16).padStart(2,"0")).join("");
       const previous=verifiedDownloads.get(owner);
       let blob=previous && previous.sha===file.sha256 && previous.blob.size===file.size ? previous.blob : null;
       if (!blob && file.transfer==="parts-v1") {
+        const local=new URL(endpoint,location.href);
+        const direct=location.origin==="https://private.gfinvest.site" && local.origin===location.origin
+          ? "https://gfinvest.site"+local.pathname : endpoint;
+        const fatal=error=>[401,403,404].includes(error.status);
+        async function readPacket(url,limit){
+          const controller=new AbortController();
+          let timer;
+          const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),40000);};
+          watch();
+          try{
+            const res=await fetch(url,{...options,signal:controller.signal});
+            if(!res.ok) throw Object.assign(new Error("附件暂时无法下载，请重试"),{status:res.status});
+            const reader=res.body.getReader(),decoder=new TextDecoder(),text=[];
+            let length=0;
+            for(;;){
+              const {done,value}=await reader.read();
+              if(done)break;
+              length+=value.length;
+              if(length>limit){controller.abort();throw new Error("附件传输长度异常，请重试");}
+              watch();text.push(decoder.decode(value,{stream:true}));
+            }
+            text.push(decoder.decode());
+            return JSON.parse(text.join(""));
+          }finally{clearTimeout(timer);}
+        }
+        if(file.bundle && Number.isSafeInteger(file.wireSize) && file.wireSize>0 && file.wireSize<=3800*1024){
+          try{
+            const length=4*Math.ceil(file.wireSize/3);
+            const item=await readPacket(direct+"?bundle=1",length+256);
+            if(typeof item.data==="string" && item.data.length===length){
+              const packet=new Blob([Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))]);
+              if(await sha256(packet)===(file.wireSha256||file.sha256))blob=packet;
+            }
+          }catch(error){if(fatal(error))throw error;}
+        }
         async function getPart(index) {
-          const local=new URL(endpoint,location.href);
-          const direct=location.origin==="https://private.gfinvest.site" && local.origin===location.origin
-            ? "https://gfinvest.site"+local.pathname : endpoint;
-          for(let attempt=0;attempt<3;attempt++){
-            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+          for(let attempt=0;attempt<2;attempt++){
             try{
-              const route=attempt===1 ? endpoint : direct;
-              const response=await fetch(route+"?part="+index,{...options,signal:controller.signal});
-              if(!response.ok) throw Object.assign(new Error("附件分段下载失败，请重试"),{status:response.status});
-              const item=await response.json();
+              const route=attempt===0 ? direct : endpoint;
+              const item=await readPacket(route+"?part="+index,1051000);
               if(item.page!==index || !Number.isInteger(item.pages) || item.pages<1 || item.pages>70 ||
                   typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
               return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
             }catch(error){
-              if(attempt===2 || [400,401,403,404].includes(error.status)) throw error;
-            }finally{clearTimeout(timer);}
+              if(attempt===1 || fatal(error) || error.status===400) throw error;
+            }
           }
         }
-        let pages=file.pages;
-        const chunks=[];
-        if (!Number.isInteger(pages) || pages<1 || pages>70) {
-          const first=await getPart(0);
-          pages=first.pages; chunks.push(first.bytes);
-        }
-        // Start the usual five parts together, then take new work as slots free up.
-        let next=chunks.length;
-        async function fetchNext() {
-          while(next<pages){
-            const i=next++,part=await getPart(i);
-            if(part.pages!==pages) throw new Error("附件分段数量不一致");
-            chunks[i]=part.bytes;
+        if(!blob){
+          let pages=file.pages;
+          const chunks=[];
+          if (!Number.isInteger(pages) || pages<1 || pages>70) {
+            const first=await getPart(0);
+            pages=first.pages; chunks.push(first.bytes);
           }
+          // Limit concurrent readers on bandwidth-constrained networks.
+          let next=chunks.length;
+          async function fetchNext() {
+            while(next<pages){
+              const i=next++,part=await getPart(i);
+              if(part.pages!==pages) throw new Error("附件分段数量不一致");
+              chunks[i]=part.bytes;
+            }
+          }
+          await Promise.all(Array.from({length:Math.min(3,pages-next)},fetchNext));
+          blob=new Blob(chunks);
         }
-        await Promise.all(Array.from({length:Math.min(5,pages-next)},fetchNext));
-        blob=new Blob(chunks);
         if(file.encoding==="gzip") {
           if(await sha256(blob)!==file.wireSha256) throw new Error("附件传输校验失败，请重试");
           blob=await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
