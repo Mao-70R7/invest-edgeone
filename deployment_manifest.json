@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4184,
-  "totalBytes": 362079164,
+  "totalBytes": 362081257,
   "files": [
     {
       "path": ".gitattributes",
@@ -20911,8 +20911,8 @@
     },
     {
       "path": "cloud-functions/ai-api/[[default]].js",
-      "size": 2361,
-      "sha256": "d489148da5529c6c7bbb94d066013fd8e50d84c3052e425dfc73bd6b37e7c67f"
+      "size": 4454,
+      "sha256": "47732e654eb3a3a7ce5681c61486562ed3a8093b1525d7ef04ceaa93e101c8ff"
     },
     {
       "path": "cloud-functions/package.json",
@@ -20987,7 +20987,7 @@
     {
       "path": "version.json",
       "size": 399,
-      "sha256": "90e8db58743d334100b10a2daed2fe19e64f90d5b1659f30f942e256479b5877"
+      "sha256": "57265e8764e82c05f19cd59d64edf953ab65b2be4e7f736478c3498f60ae25d0"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -21002,5 +21002,5 @@
   ],
   "performanceContractVersion": 1,
   "assistantBuildId": "web-pg-20261212-v1",
-  "assistantPublishedAt": "2026-12-12T10:35:00+08:00"
+  "assistantPublishedAt": "2026-12-12T10:38:37+08:00"
 }
