@@ -12,6 +12,7 @@ export function createPostgresStore(client) {
   }
   // Keep each Data API message small, including its base64 and JSON envelope.
   const partSize = 256 * 1024;
+  const perPage = 3;
   async function inBatches(count, action) {
     const result = [];
     for (let start=0; start<count; start+=4) {
@@ -21,6 +22,7 @@ export function createPostgresStore(client) {
     return result;
   }
   return {
+    downloadPageCount(size) { return Math.ceil(size/(partSize*perPage)); },
     async get(key, {type} = {}) {
       const record = await rpc('get', key);
       if (record === null) return null;
@@ -40,8 +42,11 @@ export function createPostgresStore(client) {
       if (record.format !== 'json') throw new Error('记录格式错误');
       return record.data;
     },
-    async downloadPart(key,page) {
-      const record=await rpc('get',key);
+    async downloadPart(key,page,wireSize) {
+      // The committed per-task receipt already contains the verified wire length.
+      // Older uploads still read their original manifest.
+      const record=Number.isSafeInteger(wireSize) && wireSize>partSize && wireSize<=50*1024*1024
+        ? {format:'parts',size:wireSize,count:Math.ceil(wireSize/partSize)} : await rpc('get',key);
       if (!record) return null;
       if (record.format==='base64') {
         if (page!==0) return null;
@@ -49,7 +54,7 @@ export function createPostgresStore(client) {
       }
       if (record.format!=='parts' || record.size>50*1024*1024 ||
           record.count!==Math.ceil(record.size/partSize)) throw new Error('附件格式错误');
-      const perPage=3, pages=Math.ceil(record.count/perPage);
+      const pages=Math.ceil(record.count/perPage);
       if (page>=pages) return null;
       const parts=await inBatches(Math.min(perPage,record.count-page*perPage),async j=>{
         const index=page*perPage+j;

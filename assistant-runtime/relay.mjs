@@ -21,6 +21,14 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
   const list = async prefix => (await store.list({prefix,consistency:'strong'})).blobs;
   const records = async prefix => (await Promise.all((await list(prefix)).map(item=>get(item.key)))).filter(Boolean);
   const taskKey = (sid,id) => `tasks/${sid}/${id}`;
+  const reportDay = timestamp => String(Math.floor(timestamp/86400)).padStart(8,'0');
+  const reportRoot = (task,sha) => `shared-reports/${reportDay(task.created_at)}/${sha}`;
+  const fileId = (task,sha) => digest(task.id+'|'+sha).slice(0,32);
+  const publicFile = file => {
+    const {storageKey,...meta}=file;
+    return store.downloadPart ? {...meta,transfer:'parts-v1',
+      ...(store.downloadPageCount && meta.wireSize?{pages:store.downloadPageCount(meta.wireSize)}:{})} : meta;
+  };
   const archive=async(task,phase)=>{
     const key=`audit-outbox/${task.id}-${phase}`;
     try{await put(key,{task,phase},{onlyIfNew:true});}catch(error){if(error.code!=='PRECONDITION_FAILED')throw error;}
@@ -30,7 +38,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     check(task,404,'未找到本会话的任务');
     const {id,question,status,stage,answer,result,client_message_id,created_at}=task;
     return {id,question,status,stage,answer,result,client_message_id,created_at,
-      attachments:terminal.has(status)?(await records(`filemeta/${id}/`)).map(f=>store.downloadPart?{...f,transfer:'parts-v1'}:f):[]};
+      attachments:terminal.has(status)?(task.files || await records(`filemeta/${id}/`)).map(publicFile):[]};
   };
   const requireLease = async (id,lease) => {
     const task=await taskById(id);
@@ -52,6 +60,8 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     const release=async()=>{if((await get(`active/${sid}`))?.id===lock.id)await store.delete(`active/${sid}`);};
     if(!task){if(clock()-lock.created_at>30)await release();return;}
     if(terminal.has(task.status)){await release();return;}
+    if((task.status==='queued' && clock()-task.created_at<120) ||
+       (task.status==='processing' && (task.lease_until||0)>clock()))return;
     const offline=!online(await get('locks/worker'));
     const queueExpired=task.status==='queued' && ((offline && clock()-task.created_at>=120) || clock()-task.created_at>=1800);
     const leaseExpired=task.status==='processing' && offline && (task.lease_until||0)<=clock();
@@ -98,6 +108,14 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     }
     for(const item of (await list('sessions/')).slice(0,100)){
       const session=await get(item.key);if(session && session.expires<clock())await store.delete(item.key);
+    }
+    if(store.downloadPart){
+      // Ordered day buckets live longer than every task/session referencing them.
+      // Delete a bounded batch per pass, including orphaned parts of aborted uploads.
+      const page=await store.list({prefix:'shared-reports/',paginate:false,limit:100});
+      const cutoff=reportDay(clock()-8*86400);
+      const old=page.blobs.filter(row=>row.key.split('/')[1]<cutoff);
+      for(let i=0;i<old.length;i+=5)await Promise.all(old.slice(i,i+5).map(row=>store.delete(row.key)));
     }
     await put('meta/cleanup',{seen:clock(),cursor:state.cursor||null});
   };
@@ -198,7 +216,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
             Object.assign(task,{status:'processing',stage:'核对问题范围',lease:nonce(),lease_until:clock()+600,owner:body.worker_id,attempts:(task.attempts||0)+1});
             await put(pointer.key,task);
             const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
-            return respond({task:{...task,context,attachment_transport:'gzip-v1',multipart_upload:true}});
+            return respond({task:{...task,context,attachment_transport:'gzip-v1',multipart_upload:true,artifact_reuse:!!store.downloadPart}});
           }
           if(body.maintenance_due!==false)await cleanup();
           return respond({task:null,...(!queue.length && version?{empty_queue_version:version}:{})});
@@ -252,14 +270,26 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
           const files=await records(`filemeta/${task.id}/`),existing=files.find(file=>file.sha256===sha);
           if(existing)return respond({id:existing.id});
           check(files.length<4,400,'单题最多四个附件');
-          const id=digest(task.id+'|'+sha).slice(0,32);
+          const id=fileId(task,sha);
           let name=request.headers.get('x-file-name') || `结果.${kind}`;
           try { name=decodeURIComponent(request.headers.get('x-file-name-utf8') || name); } catch {}
           name=name.replace(/[^\w.\-\u4e00-\u9fff]/g,'_').slice(0,145);
           if(!name.toLowerCase().endsWith('.'+kind))name=`结果.${kind}`;
-          await store.set(`files/${task.id}/${id}`,wire.buffer.slice(wire.byteOffset,wire.byteOffset+wire.byteLength));
-          await put(`filemeta/${task.id}/${id}`,{id,name,kind,size:data.length,sha256:sha,
-            ...(encoded==='gzip'?{encoding:encoded,wireSha256:digest(wire)}:{})});
+          const share=store.downloadPart && data.length>=512*1024;
+          const root=share?reportRoot(task,sha):null;
+          // Distinguish independently compressed representations of identical bytes.
+          const wireSha=digest(wire);
+          const storageKey=share?root+'/body/'+wireSha:`files/${task.id}/${id}`;
+          let proof={kind,size:data.length,sha256:sha,wireSize:wire.length,
+            ...(encoded==='gzip'?{encoding:encoded,wireSha256:wireSha}:{}),
+            ...(share?{storageKey}:{})};
+          const existingProof=share?await get(root+'/proof'):null;
+          if(existingProof)proof=existingProof;
+          else{
+            await store.set(storageKey,wire.buffer.slice(wire.byteOffset,wire.byteOffset+wire.byteLength));
+            if(share)await put(root+'/proof',proof);
+          }
+          await put(`filemeta/${task.id}/${id}`,{...proof,id,name});
           if(staged.length){
             // The durable verified file is already committed; cleanup can resume with task expiry.
             const stale=await list(`files/${task.id}/staging/${sha}/`);
@@ -272,6 +302,22 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         check(typeof (body.answer||'')==='string' && (body.answer||'').length<=100000,400,'答复超出上限');
         // A retrying completion cannot regress an already terminal answer.
         if(terminal.has(task.status) && body.status==='processing')return respond({ok:true});
+        if(body.verified_files!==undefined){
+          check(store.downloadPart && terminal.has(body.status) && Array.isArray(body.verified_files) &&
+              body.verified_files.length>=1 && body.verified_files.length<=4,400,'附件回执无效');
+          const files=await Promise.all(body.verified_files.map(async item=>{
+            check(item && /^[0-9a-f]{64}$/.test(item.sha256) && Number.isSafeInteger(item.size) &&
+                ['xls','xlsx','png'].includes(item.kind) && typeof item.name==='string',400,'附件信息无效');
+            const proof=await get(reportRoot(task,item.sha256)+'/proof');
+            if(!proof || item.sha256!==proof.sha256 || item.kind!==proof.kind || item.size!==proof.size)return null;
+            const name=item.name.replace(/[^\w.\-\u4e00-\u9fff]/g,'_').slice(0,145);
+            return {...proof,id:fileId(task,item.sha256),name:name.toLowerCase().endsWith('.'+item.kind)?name:'结果.'+item.kind};
+          }));
+          if(files.some(file=>!file))return respond({needs_upload:true});
+          task.files=files;
+        }else if(terminal.has(body.status) && !task.files){
+          task.files=await records(`filemeta/${task.id}/`);
+        }
         task.status=body.status;task.stage=String(body.stage||'处理中').slice(0,80);task.lease_until=clock()+600;
         if(body.answer!==undefined)task.answer=body.answer;
         if(body.result){
@@ -279,8 +325,8 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
           const presentation=publicPresentation(body.result.presentation,task.answer||'');
           if(presentation && body.status==='answer')task.result.presentation=presentation;
         }
-        await put(taskKey(task.session_id,task.id),task);await heartbeat(task.owner);
-        if(terminal.has(task.status))await archive(task,'answer');
+        await put(taskKey(task.session_id,task.id),task);
+        await Promise.all([heartbeat(task.owner),terminal.has(task.status)?archive(task,'answer'):null]);
         if(terminal.has(task.status) && mirror)await mirror.enqueue(task,'answer');
         if(terminal.has(task.status)){await store.delete(`queue/${task.id}`);const active=await get(`active/${task.session_id}`);if(active?.id===task.id)await store.delete(`active/${task.session_id}`);}
         if(terminal.has(task.status) && mirror)await mirror.send(task.id,'answer');
@@ -288,17 +334,20 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       }
       const session=token?await get(`sessions/${digest(token)}`):null;
       check(session && session.expires>clock(),401,'会话已过期，请重新连接');
-      if(path==='/v1/tasks' || /^\/v1\/tasks\/[a-f0-9]{32}$/.test(path))await reconcileActive(session.id);
+      if((path==='/v1/tasks' && request.method==='GET') || /^\/v1\/tasks\/[a-f0-9]{32}$/.test(path))await reconcileActive(session.id);
       if(path==='/v1/tasks' && request.method==='GET')return respond({tasks:await Promise.all((await history(session.id)).slice(0,20).map(publicTask))});
       if(path==='/v1/tasks' && request.method==='POST'){
         const body=await jsonBody(request,80000),question=String(body.question||'').trim(),client=String(body.client_message_id||'');
         check(question && question.length<=16000 && /^[\w-]{8,100}$/.test(client),400,'问题或提交编号无效');
         const id=digest(session.id+'|'+client).slice(0,32),key=taskKey(session.id,id),existing=await get(key);
         if(existing){check(existing.question===question,409,'提交编号已用于另一问题');if(existing.status==='queued'){await archive(existing,'question');await put(`lookup/${id}`,{key});await put(`queue/${id}`,{id,key,created_at:existing.created_at});await put('meta/queue-version',nonce());if(mirror){await mirror.enqueue(existing,'question');await mirror.send(id,'question');}}return respond(await publicTask(existing));}
-        const active=await get(`active/${session.id}`);
-        if(active){const old=await get(taskKey(session.id,active.id));if(old && terminal.has(old.status))await store.delete(`active/${session.id}`);}
-        try{await put(`active/${session.id}`,{id,created_at:clock()},{onlyIfNew:true});}
-        catch(error){if(error.code==='PRECONDITION_FAILED')throw new ApiError(409,'本会话已有任务处理中，请等待答复');throw error;}
+        const acquire=()=>put(`active/${session.id}`,{id,created_at:clock()},{onlyIfNew:true});
+        try{await acquire();}
+        catch(error){
+          if(error.code!=='PRECONDITION_FAILED')throw error;
+          await reconcileActive(session.id);
+          try{await acquire();}catch(retry){if(retry.code==='PRECONDITION_FAILED')throw new ApiError(409,'本会话已有任务处理中，请等待答复');throw retry;}
+        }
         const task={id,session_id:session.id,question,client_message_id:client,status:'queued',stage:'等待处理',answer:'',result:{},created_at:clock(),attempts:0,visitor:visitor(request,requestContext,session)};
         task.display_ref=reference(task);
         try{
@@ -313,12 +362,13 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       check(match && request.method==='GET',404,'接口不存在');
       const task=await get(taskKey(session.id,match[1]));check(task,404,'未找到本会话的任务');
       if(!match[2])return respond(await publicTask(task));
-      const file=await get(`filemeta/${task.id}/${match[2]}`);check(file && terminal.has(task.status),404,'附件尚未就绪');
-      const fileKey=`files/${task.id}/${file.id}`;
+      const file=task.files?task.files.find(f=>f.id===match[2]):await get(`filemeta/${task.id}/${match[2]}`);
+      check(file && terminal.has(task.status),404,'附件尚未就绪');
+      const fileKey=file.storageKey || `files/${task.id}/${file.id}`;
       const part=new URL(request.url).searchParams.get('part');
       if (part!==null) {
         check(store.downloadPart && /^(0|[1-9][0-9]{0,2})$/.test(part),400,'下载分片号无效');
-        const slice=await store.downloadPart(fileKey,Number(part));
+        const slice=await store.downloadPart(fileKey,Number(part),file.wireSize);
         check(slice,404,'附件分片不存在');
         return respond(slice);
       }

@@ -76,8 +76,8 @@
     "preservedPublishFileCount": 82,
     "preservedPublishBytes": 12844857
   },
-  "fileCount": 4186,
-  "totalBytes": 362159382,
+  "fileCount": 4187,
+  "totalBytes": 362201846,
   "files": [
     {
       "path": ".gitattributes",
@@ -126,8 +126,8 @@
     },
     {
       "path": "assistant-runtime/postgres-store.mjs",
-      "size": 4686,
-      "sha256": "cbb62529b684014d5b4ef237ab46b85df288205bab401b1f6b3005c590ab7ec0"
+      "size": 5084,
+      "sha256": "a642379956a97c0271676f6f06d11f9f8d12a28520464cf101dbb50874f0679e"
     },
     {
       "path": "assistant-runtime/presentation.mjs",
@@ -136,8 +136,8 @@
     },
     {
       "path": "assistant-runtime/relay.mjs",
-      "size": 26694,
-      "sha256": "0fe109772349503434243d651af2e5261c91edb6483df7de51c886e2eae1eb8f"
+      "size": 29799,
+      "sha256": "07330b5136b68284e08d0341cc41a5887033f439e2f2781f39c74993effe1557"
     },
     {
       "path": "assistant-runtime/vendor/makers-pg.mjs",
@@ -4151,8 +4151,8 @@
     },
     {
       "path": "basic_data/assets/tianyan-assistant.js",
-      "size": 37345,
-      "sha256": "924adeb0632f55d27573018390176fbbfa4b8239cf0b31937d3d18d995ad16bb"
+      "size": 38153,
+      "sha256": "aa000d9f67d177c3a6770ed526b93a9682ce7646dcddf5a9f6b548a7ea2096f2"
     },
     {
       "path": "basic_data/assets/tianyan-navigation.css",
@@ -4247,7 +4247,7 @@
     {
       "path": "basic_data/compare.html",
       "size": 3136,
-      "sha256": "eee7157d09eadfda3adec29756405f8fe1176d98d975daae6b61e9e728528407"
+      "sha256": "cc817dc6d877a5bef80f1f573d9904e5416e33d737802fe8a4eeaab3a9d3cd1a"
     },
     {
       "path": "basic_data/data/assistant-public-holdings.json",
@@ -19477,72 +19477,72 @@
     {
       "path": "basic_data/institutions.html",
       "size": 3120,
-      "sha256": "6c4c225d4563099697ab604369fb22b1f331df6e045ad25b9b079d3c0aa96237"
+      "sha256": "a47dba283a55ee054e5575caef9f9e2d43b5226d9328e21a60726a2902ef9d00"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202512.html",
       "size": 206986,
-      "sha256": "3989cf2f8da036e7069c02f0a6b83bf840b59075a589f57c85261914fddbf918"
+      "sha256": "7c73073eb801711dc7f5bc570549c537921b2d22eb40fbcebfca98261856eb55"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202601.html",
       "size": 192089,
-      "sha256": "6d863e9b9d5f5a4c7f0f63fde00d398ce3ebe39efdb4a7db8ed2db1c275c9183"
+      "sha256": "9b7dd17ed412ab0a6a369948ad0170261cecd290dfed6b740c36c79eef4ff2c0"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202602.html",
       "size": 194825,
-      "sha256": "c3323f5d99647f0afb6dc1e1de09bb555797c7d2d20b41db913416998ac31bf0"
+      "sha256": "ab4df99aae1562be270867121c6645abc743af30c8f41797448571ae8a75a48e"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202603.html",
       "size": 222026,
-      "sha256": "3c2b90a3cb4bed48c642f6a70bf3c21f7fae47f0257ad823dc64d68c0917d4b3"
+      "sha256": "5e0274f395243557c520720fd4ed8e1defbabfdf4d591197613471c256d2b704"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202604.html",
       "size": 199742,
-      "sha256": "e629f18025b45480fe333a25ab3273a6fdf005225a6aa7b77ba0555b14584c1e"
+      "sha256": "47842b604e834b9a945da2f681f9fc5c24c1e3e67f44e0637b9ed51a5077f691"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202605.html",
       "size": 190883,
-      "sha256": "9247f2c5eade5b78add92a25bd86d2a0dab9e573c612aa651526d934c766e1cd"
+      "sha256": "afa4b79714997292227c84484c414e674a843f1a7f8815c12aa7774e5c2db7da"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202606.html",
       "size": 238680,
-      "sha256": "e30b52501fca57ae871f1ef388ade51a2c21c8a707bf080e84c0e2e5c13115da"
+      "sha256": "6ab4bf9dca33403ca3902428758e4bef73a9a22aeb192bcabd389044cd33c682"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202607.html",
       "size": 195984,
-      "sha256": "26dd174fcced00d62100d5e3cb41dfd19ce6741ce56243a8a256950e4ea8160c"
+      "sha256": "7e1e7ad5e92f6ca7d8fd24212aabdf32db8ca60bd35262525dd8d214700e4571"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202608.html",
       "size": 208630,
-      "sha256": "2cd03034c09b24248fe460038e26c534ba9d052f592be13a5cdb0ece7d54760e"
+      "sha256": "1d8a63e9f8b63bc106bbf3b079551fe5d9faece1612e9d38bdbe81fafdb04827"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202609.html",
       "size": 178412,
-      "sha256": "81bd10373fb6b6a7808881326636e8e414ce0f3c8fcc395788b7db0cacff087f"
+      "sha256": "9e2746c963ee187fcd69f60deef933239a84226373f819d2739d038c96286b4e"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202610.html",
       "size": 175050,
-      "sha256": "982dbd9e502a701e2da41804fcc75a921717b251482334b5e6930f9dbf804825"
+      "sha256": "ba8205d4f90c1de32d47d02bf7126676f9062d8eaea64a991e9b70b3e6129611"
     },
     {
       "path": "basic_data/monthly-rebalance-report-202611.html",
       "size": 181339,
-      "sha256": "ddcdd3f32b60d9ab9c60057685e68546532e003ce9334b98a20f2ef66800ae67"
+      "sha256": "ee91f02a80d63410bfabaca624b218aed924fb751fa2553cd579bba3a6024eb9"
     },
     {
       "path": "basic_data/monthly-rebalance-report.html",
       "size": 181339,
-      "sha256": "ddcdd3f32b60d9ab9c60057685e68546532e003ce9334b98a20f2ef66800ae67"
+      "sha256": "ee91f02a80d63410bfabaca624b218aed924fb751fa2553cd579bba3a6024eb9"
     },
     {
       "path": "basic_data/performance-static/basic-common.4c721e9bf578f6b2b84a.js",
@@ -20885,6 +20885,11 @@
       "sha256": "924adeb0632f55d27573018390176fbbfa4b8239cf0b31937d3d18d995ad16bb"
     },
     {
+      "path": "basic_data/performance-static/tianyan-assistant.aa000d9f67d177c3a677.js",
+      "size": 38153,
+      "sha256": "aa000d9f67d177c3a6770ed526b93a9682ce7646dcddf5a9f6b548a7ea2096f2"
+    },
+    {
       "path": "basic_data/performance-static/tianyan-assistant.aa266903ed27598585be.js",
       "size": 34975,
       "sha256": "aa266903ed27598585be8a9d8c549c4b4b51905b9f34abe9db92eb1973c74696"
@@ -20907,22 +20912,22 @@
     {
       "path": "basic_data/strategies.html",
       "size": 3069,
-      "sha256": "115610b3eaff1714ef6f18e6124820851ef84dba1b5f9ef3110ce952d4e8a6c0"
+      "sha256": "3aad3b55e1a74e40f204ea47389a94a0367cb08a6c31a172798ce711a5059827"
     },
     {
       "path": "basic_data/strategy-lookthrough.html",
       "size": 1409469,
-      "sha256": "cfd54882e3194ec0ff32459a375655ec53cebf9c5927faf5f72df8314a2d2a55"
+      "sha256": "8360773d1ed5e6ce3d9d1f0e8ff4a2d9892237a1e13485ace887049bf8b709ed"
     },
     {
       "path": "basic_data/strategy.html",
       "size": 21567,
-      "sha256": "8d210b0a1cc4a2a3ee286d7caa86559ae8ec63ff0fe74fac8564b1c8e7a25cd0"
+      "sha256": "acfe8c65d170eb1b69bef22850642f8688cbe06b71b880bc9b93328c76c20ff5"
     },
     {
       "path": "cloud-functions/ai-api/[[default]].js",
       "size": 2422,
-      "sha256": "0e45c24c6b0ffb7092a714155e01fdecfb56a164afc98cdbf511174820868592"
+      "sha256": "6c279f9e237e420fb063789fda882a018cc8c191c6864db35798d5213d323405"
     },
     {
       "path": "cloud-functions/package.json",
@@ -20997,7 +21002,7 @@
     {
       "path": "version.json",
       "size": 399,
-      "sha256": "4c84cd5a8231e6add3168db768d7eb09780da859af0506b6180999f7fd56ae68"
+      "sha256": "5094a8cbe749b736d302c246493036bdeae2397174d00aee053986e7ad98c153"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -21011,6 +21016,6 @@
     }
   ],
   "performanceContractVersion": 1,
-  "assistantBuildId": "web-pg-20261212-v2",
-  "assistantPublishedAt": "2026-12-12T11:02:47+08:00"
+  "assistantBuildId": "web-pg-20261212-v3",
+  "assistantPublishedAt": "2026-12-12T11:21:49+08:00"
 }
