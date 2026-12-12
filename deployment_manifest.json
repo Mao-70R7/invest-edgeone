@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4184,
-  "totalBytes": 362081257,
+  "totalBytes": 362079585,
   "files": [
     {
       "path": ".gitattributes",
@@ -126,8 +126,8 @@
     },
     {
       "path": "assistant-runtime/postgres-store.mjs",
-      "size": 3270,
-      "sha256": "4111a7806790ade7c149c8c493238215d01453f14f60c4d4b8f9bd1182eb56b9"
+      "size": 3630,
+      "sha256": "361e507afc83471d4f9a0f9059301cfea6a62ab289f73881ecfdb1624361d7ab"
     },
     {
       "path": "assistant-runtime/presentation.mjs",
@@ -20911,8 +20911,8 @@
     },
     {
       "path": "cloud-functions/ai-api/[[default]].js",
-      "size": 4454,
-      "sha256": "47732e654eb3a3a7ce5681c61486562ed3a8093b1525d7ef04ceaa93e101c8ff"
+      "size": 2422,
+      "sha256": "369c65a2b9e5c51d7a150bf5e312bd253987d2589cea3015112c6366e0e18fa9"
     },
     {
       "path": "cloud-functions/package.json",
@@ -20987,7 +20987,7 @@
     {
       "path": "version.json",
       "size": 399,
-      "sha256": "57265e8764e82c05f19cd59d64edf953ab65b2be4e7f736478c3498f60ae25d0"
+      "sha256": "287c32e1725ad7666a88ed527b2322b82458c151c71c9624aa5c4209377af10f"
     },
     {
       "path": "停止最小发布集.cmd",
@@ -21002,5 +21002,5 @@
   ],
   "performanceContractVersion": 1,
   "assistantBuildId": "web-pg-20261212-v1",
-  "assistantPublishedAt": "2026-12-12T10:38:37+08:00"
+  "assistantPublishedAt": "2026-12-12T10:39:44+08:00"
 }

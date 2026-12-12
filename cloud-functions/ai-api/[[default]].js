@@ -20,30 +20,7 @@ export async function onRequest({request, env = {}, clientIp}) {
     const client=createClient(url,key);
     const store=createPostgresStore(client);
     if (diagnostics) {
-      const keyName='locks/worker';
-      const test=await client.rpc('tianyan_relay_record',{op:'get',k:keyName});
-      if(test.error || (test.data!==null && test.data?.format!=='json')){
-        const reason=String(test.error?.message || '');
-        const category=/fetch|connect|network|timeout|resolution/i.test(reason)?'network':
-          /schema cache|could not find/i.test(reason)?'schema':
-          /permission|denied|jwt|unauthor|forbidden/i.test(reason)?'permission':
-          /format|parse|json/i.test(reason)?'format':'other';
-        const base=new URL(url);base.pathname=base.pathname.replace(/\/+$/,'').replace(/\/rest\/v1$/,'')+'/rest/v1/';
-        async function probe(suffix,body){
-          try{
-            const r=await fetch(new URL(suffix,base),{method:body?'POST':'GET',headers:{apikey:key,Authorization:'Bearer '+key,Accept:'application/json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
-            const type=r.headers.get('content-type') || '';const raw=await r.text();let data;
-            try{data=JSON.parse(raw);}catch{}
-            const shape=data===null?'null':Array.isArray(data)?'array':typeof data;
-            return {status:r.status,json:type.includes('json'),length:raw.length,shape,
-              ...(Array.isArray(data)?{count:data.length}:{}),code:/^[A-Za-z0-9_]{1,40}$/.test(data?.code||'')?data.code:undefined,
-              fields:data && !Array.isArray(data) && typeof data==='object'?Object.keys(data).filter(k=>['code','error','message','data','format','details','hint'].includes(k)):undefined};
-          }catch(e){return {networkError:/^[A-Z0-9_]{1,45}$/.test(e?.cause?.code||'')?e.cause.code:e?.name||'FetchError'};}
-        }
-        const rpc=await probe('rpc/tianyan_relay_record',{op:'get',k:keyName});
-        const table=await probe('tianyan_relay_records?select=key&limit=0');
-        return reply({ok:false,runtimeRevision,category,sdkCode:test.error?.code,shape:test.data===null?'null':Array.isArray(test.data)?'array':typeof test.data,rpc,table},503);
-      }
+      await store.get('locks/worker',{type:'json'});
       if (request.method === 'POST') {
         const id = 'diagnostics/' + randomUUID();
         await store.setJSON(id, {value:id}, {onlyIfNew:true});

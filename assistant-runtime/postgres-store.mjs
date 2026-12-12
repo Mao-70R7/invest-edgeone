@@ -2,6 +2,12 @@ export function createPostgresStore(client) {
   async function rpc(op, k, args = {}) {
     const {data, error} = await client.rpc('tianyan_relay_record', {op, k, ...args});
     if (error) throw Object.assign(new Error('问答中转数据库操作失败'), {code:error.code});
+    // Makers' SDK wraps scalar and null RPC results in rows. Lists are
+    // already returned as the array of keys and must retain their shape.
+    if (op !== 'list' && Array.isArray(data)) {
+      if (data.length>1) throw Object.assign(new Error('数据库结果格式无效'),{code:'RECORD_FORMAT'});
+      return data.length ? data[0] : null;
+    }
     return data;
   }
   // Keep each Data API message small, including its base64 and JSON envelope.
