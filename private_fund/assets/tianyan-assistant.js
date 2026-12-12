@@ -71,7 +71,9 @@
     const owner = session;
     if (owner) headers.Authorization = "Bearer " + owner.token;
     if (body) headers["Content-Type"] = "application/json";
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), path === "/v1/health" ? 6000 : 12000);
+    const controller = new AbortController();
+    const deadline=method==="POST" ? 40000 : path.startsWith("/v1/health") ? 10000 : 20000;
+    const timeout=setTimeout(()=>controller.abort(),deadline);
     try {
       const response = await fetch(api + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: controller.signal, cache: "no-store" });
       let value;
@@ -79,11 +81,11 @@
       catch (error) { if (error.name === "AbortError") throw error; throw new Error("助手服务返回异常，问题内容已保留，请重试或新建对话。"); }
       if (!response.ok) {
         if (response.status === 401 && path !== "/v1/sessions" && session === owner) { session = null; persist(); controls(); }
-        throw new Error(value.error || "请求未完成");
+        throw Object.assign(new Error(value.error || "请求未完成"),{retryable:response.status>=500 || response.status===408});
       }
       return value;
     } catch (error) {
-      if (error instanceof TypeError || error.name === "AbortError") throw new Error("助手连接超时或暂时不可用。问题内容已保留，可重试或点击新对话。");
+      if (error instanceof TypeError || error.name === "AbortError") throw Object.assign(new Error("助手连接超时或暂时不可用。问题内容已保留，可重试或点击新对话。"),{retryable:true});
       throw error;
     } finally { clearTimeout(timeout); }
   }
@@ -240,14 +242,50 @@
     }
     node.append(document.createTextNode(text.slice(last)));
   }
+  async function submitQuestion(payload, owner) {
+    try { return await request("/v1/tasks","POST",payload); }
+    catch(error) {
+      if(!error.retryable || session!==owner) throw error;
+      const history=await request("/v1/tasks");
+      const accepted=history.tasks.find(item=>item.client_message_id===payload.client_message_id);
+      if(accepted) return accepted;
+      if(session!==owner) throw error;
+      return request("/v1/tasks","POST",payload);
+    }
+  }
   async function download(task, file) {
     try {
-      const response = await fetch(api + "/v1/tasks/" + task.id + "/files/" + file.id, { headers: { Authorization: "Bearer " + session.token }, cache: "no-store" });
-      if (!response.ok) throw new Error("附件尚未就绪或访问已过期");
-      const blob = await response.blob();
-      if (blob.size !== file.size) throw new Error("附件下载不完整，请重试");
-      const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
-      if (Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("") !== file.sha256) throw new Error("附件校验失败，请重试");
+      const endpoint=api+"/v1/tasks/"+task.id+"/files/"+file.id;
+      const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store"};
+      const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
+        value=>value.toString(16).padStart(2,"0")).join("");
+      let blob;
+      if (file.transfer==="parts-v1") {
+        async function getPart(index) {
+          const response=await fetch(endpoint+"?part="+index,options);
+          if(!response.ok) throw new Error("附件分段下载失败，请重试");
+          const item=await response.json();
+          if(item.page!==index || !Number.isInteger(item.pages) || item.pages<1 || item.pages>70 ||
+              typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
+          return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
+        }
+        const first=await getPart(0),chunks=[first.bytes];
+        for(let i=1;i<first.pages;i+=3){
+          const batch=await Promise.all(Array.from({length:Math.min(3,first.pages-i)},(_,j)=>getPart(i+j)));
+          if(batch.some(p=>p.pages!==first.pages)) throw new Error("附件分段数量不一致");
+          chunks.push(...batch.map(p=>p.bytes));
+        }
+        blob=new Blob(chunks);
+        if(file.encoding==="gzip") {
+          if(await sha256(blob)!==file.wireSha256) throw new Error("附件传输校验失败，请重试");
+          blob=await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+        }
+      } else {
+        const response=await fetch(endpoint,options);
+        if(!response.ok) throw new Error("附件尚未就绪或访问已过期");
+        blob=await response.blob();
+      }
+      if(blob.size!==file.size || await sha256(blob)!==file.sha256) throw new Error("附件校验失败，请重试");
       const url = URL.createObjectURL(blob); const link = el("a"); link.href = url; link.download = file.name;
       document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
     } catch (error) { showNotice(error.message); }
@@ -358,7 +396,7 @@
       if (!workerOnline) throw new Error("后台暂不可用，本次问题尚未发送，内容已保留。服务恢复后可重试，也可点击新对话。");
       const payload = session.pending && session.pending.question === question ? session.pending : { question, client_message_id: crypto.randomUUID() };
       session.pending = payload; persist();
-      const task = await request("/v1/tasks", "POST", payload);
+      const task = await submitQuestion(payload,owner);
       if (generation !== version || session !== owner) return;
       delete session.pending; persist();
       // The user may already be drafting their next question while sending.
