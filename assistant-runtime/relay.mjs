@@ -27,6 +27,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
   const publicFile = file => {
     const {storageKey,...meta}=file;
     return store.downloadPart ? {...meta,transfer:'parts-v1',
+      ...(meta.wireSize>0 && meta.wireSize<=3800*1024?{bundle:true}:{}),
       ...(store.downloadPageCount && meta.wireSize?{pages:store.downloadPageCount(meta.wireSize)}:{})} : meta;
   };
   const archive=async(task,phase)=>{
@@ -375,6 +376,13 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       const file=task.files?task.files.find(f=>f.id===match[2]):await get(`filemeta/${task.id}/${match[2]}`);
       check(file && terminal.has(task.status),404,'附件尚未就绪');
       const fileKey=file.storageKey || `files/${task.id}/${file.id}`;
+      if (new URL(request.url).searchParams.get('bundle')==='1'){
+        check(store.downloadPart && file.wireSize>0 && file.wireSize<=3800*1024,400,'本附件须分段下载');
+        const bytes=await store.get(fileKey,{type:'arrayBuffer',consistency:'strong'});
+        check(bytes && bytes.byteLength===file.wireSize && same(digest(Buffer.from(bytes)),file.wireSha256||file.sha256),409,'附件传输校验失败');
+        // Remain below the provider response ceiling even after base64 encoding.
+        return respond({data:Buffer.from(bytes).toString('base64')});
+      }
       const part=new URL(request.url).searchParams.get('part');
       if (part!==null) {
         check(store.downloadPart && /^(0|[1-9][0-9]{0,2})$/.test(part),400,'下载分片号无效');
