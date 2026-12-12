@@ -109,7 +109,9 @@
     const owner = session;
     if (owner) headers.Authorization = "Bearer " + owner.token;
     if (body) headers["Content-Type"] = "application/json";
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), path.startsWith("/v1/health") ? 6000 : 12000);
+    const controller = new AbortController();
+    const deadline=method==="POST" ? 40000 : path.startsWith("/v1/health") ? 10000 : 20000;
+    const timeout=setTimeout(()=>controller.abort(),deadline);
     try {
       const response = await fetch(api + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: controller.signal, cache: "no-store" });
       let value;
@@ -117,11 +119,11 @@
       catch (error) { if (error.name === "AbortError") throw error; throw new Error("助手服务返回异常，问题内容已保留，请重试或新建对话。"); }
       if (!response.ok) {
         if (response.status === 401 && path !== "/v1/sessions" && session === owner) { session = null; persist(); controls(); }
-        throw new Error(value.error || "请求未完成");
+        throw Object.assign(new Error(value.error || "请求未完成"),{retryable:response.status>=500 || response.status===408});
       }
       return value;
     } catch (error) {
-      if (error instanceof TypeError || error.name === "AbortError") throw new Error("助手连接超时或暂时不可用。问题内容已保留，可重试或点击新对话。");
+      if (error instanceof TypeError || error.name === "AbortError") throw Object.assign(new Error("助手连接超时或暂时不可用。问题内容已保留，可重试或点击新对话。"),{retryable:true});
       throw error;
     } finally { clearTimeout(timeout); }
   }
@@ -273,6 +275,17 @@
       last = regex.lastIndex;
     }
     node.append(document.createTextNode(text.slice(last)));
+  }
+  async function submitQuestion(payload, owner) {
+    try { return await request("/v1/tasks","POST",payload); }
+    catch(error) {
+      if(!error.retryable || session!==owner) throw error;
+      const history=await request("/v1/tasks");
+      const accepted=history.tasks.find(item=>item.client_message_id===payload.client_message_id);
+      if(accepted) return accepted;
+      if(session!==owner) throw error;
+      return request("/v1/tasks","POST",payload);
+    }
   }
   async function download(task, file) {
     try {
@@ -459,7 +472,7 @@
       owner = session;
       const payload = session.pending && session.pending.question === question ? session.pending : { question, client_message_id: crypto.randomUUID() };
       session.pending = payload; persist();
-      const task = await request("/v1/tasks", "POST", payload);
+      const task = await submitQuestion(payload,owner);
       if (generation !== version || session !== owner) return;
       delete session.pending; persist();
       // The user may already be drafting their next question while sending.
