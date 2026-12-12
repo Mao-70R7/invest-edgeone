@@ -124,10 +124,14 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
     const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
     const respond = (value,status=200,extra={}) => new Response(status===204?null:typeof value==='string'||value instanceof ArrayBuffer?value:JSON.stringify(value),{status,headers:{...headers,...extra}});
     try {
-      check(!origin || config.origins.includes(origin),403,'此网页来源未获授权');
-      if(origin){headers['Access-Control-Allow-Origin']=origin;headers.Vary='Origin';}
-      if(request.method==='OPTIONS')return respond('',204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, X-Task-Lease, X-File-Name, X-File-Kind, X-File-Sha256'});
       const path=new URL(request.url).pathname.replace(/^\/ai-api(?=\/)/,'');
+      const privateDownload=origin==='https://private.gfinvest.site' && ['GET','OPTIONS'].includes(request.method) &&
+        /^\/v1\/tasks\/[a-f0-9]{32}\/files\/[a-f0-9]{32}$/.test(path);
+      check(!origin || config.origins.includes(origin) || privateDownload,403,'此网页来源未获授权');
+      if(origin){headers['Access-Control-Allow-Origin']=origin;headers.Vary='Origin';}
+      if(request.method==='OPTIONS')return respond('',204,privateDownload?
+        {'Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Authorization','Access-Control-Max-Age':'600'}:
+        {'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, X-Task-Lease, X-File-Name, X-File-Kind, X-File-Sha256'});
       const token=workerCredential(request);
       if(path==='/v1/health' && request.method==='GET'){
         const lock=await get('locks/worker');
@@ -194,10 +198,11 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         const receiptMatch=path.match(/^\/v1\/worker\/notifications\/([a-f0-9]{32})$/);
         if(receiptMatch && request.method==='GET')return respond(mirror?await mirror.status(receiptMatch[1]):{});
         if(path==='/v1/worker/claim' && request.method==='POST'){
-          const body=await jsonBody(request);await workerLock(body.worker_id);
+          const body=await jsonBody(request);
+          const [,seenVersion]=await Promise.all([workerLock(body.worker_id),body.queue_hint===true?get('meta/queue-version'):null]);
           if(mirror)await mirror.drain();
           // Read the version before listing. A concurrent enqueue then forces another scan.
-          const version=body.queue_hint===true?(await get('meta/queue-version'))||'initial':null;
+          const version=body.queue_hint===true?seenVersion||'initial':null;
           if(version && body.empty_queue_version===version && body.maintenance_due===false){
             return respond({task:null,empty_queue_version:version});
           }
@@ -214,8 +219,13 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
               await put(pointer.key,task);await store.delete(`queue/${task.id}`);await store.delete(`active/${task.session_id}`);continue;
             }
             Object.assign(task,{status:'processing',stage:'核对问题范围',lease:nonce(),lease_until:clock()+600,owner:body.worker_id,attempts:(task.attempts||0)+1});
-            await put(pointer.key,task);
-            const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
+            const prior=async()=>{
+              const keys=(await list(`tasks/${task.session_id}/`)).filter(row=>row.key!==pointer.key);
+              const items=await Promise.all(keys.map(row=>get(row.key)));
+              return items.filter(item=>item && ['answer','clarification','rejected'].includes(item.status))
+                .sort((a,b)=>b.created_at-a.created_at).slice(0,4).reverse();
+            };
+            const [,context]=await Promise.all([put(pointer.key,task),prior()]);
             return respond({task:{...task,context,attachment_transport:'gzip-v1',multipart_upload:true,artifact_reuse:!!store.downloadPart}});
           }
           if(body.maintenance_due!==false)await cleanup();

@@ -291,7 +291,7 @@
   async function download(task, file) {
     try {
       const endpoint=api+"/v1/tasks/"+task.id+"/files/"+file.id;
-      const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store"};
+      const options={headers:{Authorization:"Bearer "+session.token},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"};
       const sha256=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),
         value=>value.toString(16).padStart(2,"0")).join("");
       const owner=session;
@@ -300,12 +300,23 @@
       let blob=previous && previous.sha===file.sha256 && previous.blob.size===file.size ? previous.blob : null;
       if (!blob && file.transfer==="parts-v1") {
         async function getPart(index) {
-          const response=await fetch(endpoint+"?part="+index,options);
-          if(!response.ok) throw new Error("附件分段下载失败，请重试");
-          const item=await response.json();
-          if(item.page!==index || !Number.isInteger(item.pages) || item.pages<1 || item.pages>70 ||
-              typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
-          return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
+          const local=new URL(endpoint,location.href);
+          const direct=location.origin==="https://private.gfinvest.site" && local.origin===location.origin
+            ? "https://gfinvest.site"+local.pathname : endpoint;
+          for(let attempt=0;attempt<3;attempt++){
+            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+            try{
+              const route=attempt===1 ? endpoint : direct;
+              const response=await fetch(route+"?part="+index,{...options,signal:controller.signal});
+              if(!response.ok) throw Object.assign(new Error("附件分段下载失败，请重试"),{status:response.status});
+              const item=await response.json();
+              if(item.page!==index || !Number.isInteger(item.pages) || item.pages<1 || item.pages>70 ||
+                  typeof item.data!=="string" || item.data.length>1050000) throw new Error("附件分段校验失败，请重试");
+              return {pages:item.pages,bytes:Uint8Array.from(atob(item.data),c=>c.charCodeAt(0))};
+            }catch(error){
+              if(attempt===2 || [400,401,403,404].includes(error.status)) throw error;
+            }finally{clearTimeout(timer);}
+          }
         }
         let pages=file.pages;
         const chunks=[];
