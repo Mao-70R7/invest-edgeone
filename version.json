@@ -3,8 +3,8 @@
   "buildId": "minimal-044a78706632",
   "generatedAt": "2026-12-08T04:22:50+08:00",
   "entry": "basic_data/institutions.html",
-  "assistantConnectivityRevision": "web-idle-20261209-v4",
-  "assistantConnectivityUpdatedAt": "2026-12-09T12:28:58+08:00",
+  "assistantConnectivityRevision": "web-pg-20261212-v1",
+  "assistantConnectivityUpdatedAt": "2026-12-12T10:35:00+08:00",
   "publicHoldingsSha256": "5b9b97e40a2657755330792da3167aefcd7fb31a84e66327c229f7c78ad6c46b",
   "publicHoldingsAsOf": "2026-12-07"
 }

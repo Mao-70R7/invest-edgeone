@@ -1,7 +1,9 @@
-import {publicPresentation} from './presentation.mjs';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {createMirror} from './feishu-mirror.mjs';
 import {visitor,reference} from './visitor.mjs';
+import {workerCredential} from './worker-auth.mjs';
+import {publicPresentation} from './presentation.mjs';
 
 const terminal = new Set(['answer','clarification','rejected','failed']);
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -108,16 +110,47 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       if(origin){headers['Access-Control-Allow-Origin']=origin;headers.Vary='Origin';}
       if(request.method==='OPTIONS')return respond('',204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, X-Task-Lease, X-File-Name, X-File-Kind, X-File-Sha256'});
       const path=new URL(request.url).pathname.replace(/^\/ai-api(?=\/)/,'');
-      const token=(request.headers.get('authorization')||'').replace(/^Bearer /,'');
+      const token=workerCredential(request);
       if(path==='/v1/health' && request.method==='GET'){
         const lock=await get('locks/worker');
-        return respond({ok:true,version:'tianyan-blob-relay-v3-recovery1',presentation_version:1,session_recovery:true,public_access:!!config.publicAccess,feishu_mirror:!!mirror,worker_online:online(lock),...(new URL(request.url).searchParams.get('view')==='presence'?{}:{queued:(await list('queue/')).length})});
+        return respond({ok:true,version:config.storageBackend==='postgresql'?'tianyan-postgres-relay-v1':'tianyan-blob-relay-v5',session_recovery:true,result_links:true,public_access:!!config.publicAccess,feishu_mirror:!!mirror,worker_online:online(lock),...(new URL(request.url).searchParams.get('view')==='presence'?{}:{queued:(await list('queue/')).length})});
+      }
+      if(path==='/v1/worker/results' && request.method==='POST'){
+        check(same(digest(token),config.workerTokenSha256),401,'监听服务凭据无效');
+        const body=await jsonBody(request,400000);
+        check(['tianyan','private_fund'].includes(body.database) && typeof body.payload==='string' && Buffer.byteLength(body.payload)<=200000,400,'结果名单无效');
+        let spec;try{spec=JSON.parse(body.payload);}catch{throw new ApiError(400,'结果名单格式无效');}
+        check(spec && spec.v===1 && typeof spec.summary==='string' && spec.summary.length<=500 && typeof spec.asOf==='string' && /^\d{4}-\d{2}-\d{2}$/.test(spec.asOf),400,'结果名单版本无效');
+        check(Object.keys(spec).every(key=>['v','ids','summary','asOf','expected'].includes(key)) && Array.isArray(spec.ids) && spec.ids.length<=10000 && spec.ids.every(id=>typeof id==='string' && id.length>0 && id.length<=150) && new Set(spec.ids).size===spec.ids.length && spec.expected===spec.ids.length,400,'结果名单数量无效');
+        const id=digest(body.payload),key=`results/${id}`,record={id,payload:body.payload,database:body.database,expected:spec.expected,created_at:clock()};
+        try{await put(key,record,{onlyIfNew:true});}catch(error){if(error.code!=='PRECONDITION_FAILED')throw error;}
+        const actual=await get(key);
+        check(actual?.payload===body.payload && actual.database===body.database,409,'结果编号冲突');
+        if(body.legacyDigest!==undefined){
+          check(typeof body.legacyDigest==='string' && /^[a-f0-9]{64}$/.test(body.legacyDigest),400,'旧链接修复编号无效');
+          const aliasKey=`result-aliases/${body.legacyDigest}`;
+          try{await put(aliasKey,{id,created_at:clock()},{onlyIfNew:true});}catch(error){if(error.code!=='PRECONDITION_FAILED')throw error;}
+          check((await get(aliasKey))?.id===id,409,'旧链接已绑定其他名单，不可覆盖');
+        }
+        return respond({id,expected:spec.expected,immutable:true});
+      }
+      const legacyMatch=path.match(/^\/v1\/results\/legacy\/([a-f0-9]{64})$/);
+      if(legacyMatch && request.method==='GET'){
+        const alias=await get(`result-aliases/${legacyMatch[1]}`);check(alias,404,'旧链接没有已核对的修复记录');
+        const result=await get(`results/${alias.id}`);check(result && digest(result.payload)===alias.id,503,'修复名单完整性校验失败');
+        return respond({...result,repaired:true},200,{'Cache-Control':'public, max-age=31536000, immutable'});
+      }
+      const resultMatch=path.match(/^\/v1\/results\/([a-f0-9]{64})$/);
+      if(resultMatch && request.method==='GET'){
+        const result=await get(`results/${resultMatch[1]}`);check(result,404,'结果名单不存在，请重新生成链接');
+        check(digest(result.payload)===resultMatch[1],503,'结果名单完整性校验失败');
+        return respond(result,200,{'Cache-Control':'public, max-age=31536000, immutable'});
       }
       if(path==='/v1/sessions' && request.method==='POST'){
         const body=await jsonBody(request,80000);
         if(!config.publicAccess)check(typeof body.access_code==='string' && same(digest(body.access_code),config.clientCodeSha256),401,'访问码不正确');
         const token=randomBytes(32).toString('hex'),sid=nonce(),expires=clock()+86400;
-        const is_test=same(digest((request.headers.get('authorization')||'').replace(/^Bearer /,'')),config.workerTokenSha256) && body.test_run===true;
+        const is_test=same(digest(workerCredential(request)),config.workerTokenSha256) && body.test_run===true;
         const machine_name=is_test?String(body.machine_name||'').replace(/[\x00-\x1f\x7f]/g,'').slice(0,80):'';
         await put(`sessions/${digest(token)}`,{id:sid,expires,is_test,machine_name},{onlyIfNew:true});
         return respond({token,session_id:sid,expires_at:expires});
@@ -165,7 +198,7 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
             Object.assign(task,{status:'processing',stage:'核对问题范围',lease:nonce(),lease_until:clock()+600,owner:body.worker_id,attempts:(task.attempts||0)+1});
             await put(pointer.key,task);
             const context=(await history(task.session_id)).filter(item=>item.id!==task.id && ['answer','clarification','rejected'].includes(item.status)).slice(0,4).reverse();
-            return respond({task:{...task,context}});
+            return respond({task:{...task,context,attachment_transport:'gzip-v1'}});
           }
           if(body.maintenance_due!==false)await cleanup();
           return respond({task:null,...(!queue.length && version?{empty_queue_version:version}:{})});
@@ -174,16 +207,30 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
         check(match && request.method==='POST',404,'接口不存在');
         if(match[2]){
           const task=await requireLease(match[1],request.headers.get('x-task-lease'));
-          const data=await request.arrayBuffer(),kind=request.headers.get('x-file-kind'),sha=digest(Buffer.from(data));
-          check(['png','xlsx'].includes(kind) && data.byteLength>0 && data.byteLength<=50*1024*1024,400,'附件类型或体积无效');
+          const kind=request.headers.get('x-file-kind'), encoded=request.headers.get('x-file-encoding') || 'identity';
+          check(['png','xlsx','xls'].includes(kind) && ['identity','gzip'].includes(encoded),400,'附件类型或编码无效');
+          const wire=Buffer.from(await request.arrayBuffer());
+          let data=wire;
+          if(encoded==='gzip'){
+            try { data=gunzipSync(wire,{maxOutputLength:50*1024*1024}); }
+            catch { throw new ApiError(400,'附件压缩数据无效'); }
+          }
+          check(data.length>0 && data.length<=50*1024*1024,400,'附件体积无效');
+          const sha=digest(data);
           check(same(sha,request.headers.get('x-file-sha256')),400,'附件校验失败');
-          const magic=Buffer.from(data);check(kind==='png'?magic.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):magic.subarray(0,2).toString()==='PK',400,'附件内容与类型不符');
+          const magic={png:'89504e470d0a1a0a',xlsx:'504b0304',xls:'d0cf11e0a1b11ae1'}[kind];
+          check(data.subarray(0,magic.length/2).toString('hex')===magic,400,'附件内容与类型不符');
           const files=await records(`filemeta/${task.id}/`),existing=files.find(file=>file.sha256===sha);
           if(existing)return respond({id:existing.id});
           check(files.length<4,400,'单题最多四个附件');
-          const id=nonce(),name=(request.headers.get('x-file-name')||`结果.${kind}`).replace(/[^\w.\-\u4e00-\u9fff]/g,'_').slice(0,100);
-          await store.set(`files/${task.id}/${id}`,data);
-          await put(`filemeta/${task.id}/${id}`,{id,name,kind,size:data.byteLength,sha256:sha});
+          const id=digest(task.id+'|'+sha).slice(0,32);
+          let name=request.headers.get('x-file-name') || `结果.${kind}`;
+          try { name=decodeURIComponent(request.headers.get('x-file-name-utf8') || name); } catch {}
+          name=name.replace(/[^\w.\-\u4e00-\u9fff]/g,'_').slice(0,145);
+          if(!name.toLowerCase().endsWith('.'+kind))name=`结果.${kind}`;
+          await store.set(`files/${task.id}/${id}`,wire.buffer.slice(wire.byteOffset,wire.byteOffset+wire.byteLength));
+          await put(`filemeta/${task.id}/${id}`,{id,name,kind,size:data.length,sha256:sha,
+            ...(encoded==='gzip'?{encoding:encoded,wireSha256:digest(wire)}:{})});
           return respond({id});
         }
         const body=await jsonBody(request),task=await requireLease(match[1],body.lease);
@@ -232,8 +279,11 @@ export function createHandler(config,store,clock=()=>Date.now()/1000,fetcher=fet
       if(!match[2])return respond(await publicTask(task));
       const file=await get(`filemeta/${task.id}/${match[2]}`);check(file && terminal.has(task.status),404,'附件尚未就绪');
       const data=await store.get(`files/${task.id}/${file.id}`,{type:'arrayBuffer',consistency:'strong'});
-      check(data && data.byteLength===file.size && same(digest(Buffer.from(data)),file.sha256),409,'附件文件校验失败');
-      return respond(data,200,{'Content-Type':file.kind==='png'?'image/png':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':`attachment; filename="download.${file.kind}"`});
+      const packed=file.encoding==='gzip';
+      check(data && (packed || data.byteLength===file.size) && same(digest(Buffer.from(data)),packed?file.wireSha256:file.sha256),409,'附件文件校验失败');
+      const mime={png:'image/png',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+      return respond(data,200,{'Content-Type':mime[file.kind],'Content-Disposition':`attachment; filename="download.${file.kind}"`,
+        ...(packed?{'Content-Encoding':'gzip'}:{})});
     }catch(error){
       if(error instanceof ApiError)return respond({error:error.message},error.status);
       return respond({error:'助手服务暂时不可用，请稍后再试。'},503);
