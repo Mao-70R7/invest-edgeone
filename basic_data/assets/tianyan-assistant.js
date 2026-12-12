@@ -7,6 +7,16 @@
   const localPreview = location.protocol === "file:" || ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
   const previewCrossOriginApi = localPreview && api && new URL(api, location.href).origin !== location.origin;
   const mirrorAssistant = !localPreview && api && new URL(api, location.href).origin !== location.origin;
+  const publicEnabled = !mirrorAssistant && !privateMode && location.protocol === "https:" && location.hostname === "gfinvest.site" && location.pathname.startsWith("/basic_data/");
+  const publicState = "公开持仓可直接查询 · 完整分析按需连接";
+  const publicKey = "tianyan_public_answers_v1";
+  let publicTasks = [], cloudTasks = [];
+  if (publicEnabled) {
+    try { const saved = JSON.parse(sessionStorage.getItem(publicKey) || "[]"); if (Array.isArray(saved)) publicTasks = saved.slice(-12); } catch (_) {}
+  }
+  function savePublic() {
+    try { sessionStorage.setItem(publicKey, JSON.stringify(publicTasks)); } catch (_) {}
+  }
   const storageKey = "tianyan_assistant_session_v1";
   let session = null, busy = false, timer = null, opener = null, opened = false, connecting = null;
   let submitting = false, workerOnline = null, taskConnectionOk = true, activeTasks = [], generation = 0, refreshId = 0;
@@ -256,7 +266,7 @@
       if (match[3]) node.append(el("strong", "", match[3]));
       else {
         let safe = false;
-        try { const url = new URL(match[2]); safe = url.protocol === "https:" && ["gfinvest.site","private.gfinvest.site"].includes(url.hostname); } catch (_) {}
+        safe = safeResultURL(match[2]);
         if (safe) { const link = el("a", "", match[1]); link.href = match[2]; link.target = "_blank"; link.rel = "noopener noreferrer"; node.append(link); }
         else node.append(document.createTextNode(match[1]));
       }
@@ -277,6 +287,8 @@
     } catch (error) { showNotice(error.message); }
   }
   function render(tasks) {
+    cloudTasks = tasks;
+    if (publicEnabled && publicTasks.length) tasks = [...tasks, ...publicTasks].sort((a,b) => a.created_at - b.created_at);
     const keepBottom = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight < 80;
     const previousScroll = transcript.scrollTop;
     transcript.replaceChildren();
@@ -285,7 +297,9 @@
       const welcome = el("div", "ty-assistant-welcome");
       welcome.append(el("p", "ty-assistant-eyebrow", privateMode ? "同日业绩 · 规模标杆 · 广发对标" : "从一个具体问题开始"), el("h3", "", privateMode ? "先看规模标杆，再看广发表现" : "把产品筛选和评价条件说清楚"),
         el("p", "", privateMode ? "选择净值日即可生成竞品分析。重点看高规模产品、经理及机构旗下产品的收益与回撤；广发产品逐只对照。" : "答复会保留数据时间、筛选口径和查看来源的链接。缺少关键条件时，助手会继续追问。"));
-      for (const question of (privateMode ? ["私募竞品 20261030", "私募导出 上周五"] : ["当前持仓中出现次数最多的权益基金，给出前十", "成立超过一年，近一年收益超过10%、成立以来最大回撤小于30%的投顾组合有哪些？"])) {
+      const examples = privateMode ? ["私募竞品 20261030", "私募导出 上周五"] :
+        ["当前持仓中出现次数最多的权益基金，给出前十", publicEnabled ? "哪些投顾策略持有005562？" : "成立超过一年，近一年收益超过10%、成立以来最大回撤小于30%的投顾组合有哪些？"];
+      for (const question of examples) {
         const example = el("button", "ty-assistant-example", question); example.type = "button";
         example.onclick = () => { input.value = question; input.focus(); }; welcome.append(example);
       }
@@ -339,15 +353,14 @@
       const tasks = list.value.tasks.slice().reverse(); activeTasks = tasks.filter(active);
       if (session.pending && tasks.some(t => t.client_message_id === session.pending.client_message_id)) { delete session.pending; persist(); }
       controls(); render(tasks);
-      showNotice(workerOnline ? "" : "后台暂不可用，您可以继续编辑问题或点击新对话。服务恢复后重试。");
-      state.textContent = workerOnline ? (busy ? "本地助手正在处理，可先编辑下一题或新建对话" : "助手在线 · 可以继续提问") : "后台不在线，请联系mjx启动ai助手服务";
-      if (opened) timer = setTimeout(refresh, activeTasks.length ? 3000 : 60000);
+      showNotice(workerOnline || publicEnabled ? "" : "完整分析暂时离线，问题可保留后重试。");
+      state.textContent = workerOnline ? (busy ? "本地助手正在处理，可先编辑下一题或新建对话" : "助手在线 · 可以继续提问") : publicEnabled ? publicState : "完整分析暂时离线";
+      if (opened && activeTasks.length) timer = setTimeout(refresh, 3000);
     } catch (error) {
       if (generation !== version || refreshId !== id || (session && session !== owner)) return;
       taskConnectionOk = false; setHealth(false); controls();
       showNotice(error.message);
-      if (!session && opened) { try { await connect(); timer = setTimeout(refresh, 100); } catch (connectionError) { showNotice(connectionError.message); timer = setTimeout(open, 6000); } }
-      else if (session && opened) timer = setTimeout(refresh, 6000);
+      if (session && opened && activeTasks.length) timer = setTimeout(refresh, 30000);
     }
   }
   async function open() {
@@ -359,9 +372,14 @@
       state.textContent='请在主站使用 AI 助手';return;
     }
     if (!api) { showNotice("助手连接正在配置，暂未开放提问。"); return; }
+    if (publicEnabled) {
+      clearTimeout(timer); showNotice(""); render(cloudTasks); state.textContent = publicState; input.focus();
+      if (session && session.expires_at * 1000 > Date.now()) await refresh();
+      return;
+    }
     render([]); state.textContent = "正在连接助手…";
     try { clearTimeout(timer); await connect(); await refresh(); input.focus(); }
-    catch (error) { showNotice(error.message); if (opened) timer = setTimeout(open, 6000); }
+    catch (error) { showNotice(error.message); }
   }
   function hide() { overlay.hidden = true; opened = false; clearTimeout(timer); document.body.classList.remove("ty-assistant-open"); if (opener) opener.focus(); }
   close.onclick = hide; overlay.onclick = event => { if (event.target === overlay) hide(); };
@@ -379,7 +397,28 @@
     const version = generation, question = input.value.trim();
     submitting = true; controls(); clearTimeout(timer); ++refreshId;
     let owner = null;
+    let publicReadFailed = false;
     try {
+      if (publicEnabled && /基金|持仓|持有|帮助|能力|免费|能做/.test(question)) {
+        try {
+          let reply;
+          if (/^(?:请问)?(?:你能做啥|你能做什么|你有什么能力|帮助|怎么免费使用|有哪些免费功能)[？?！!。\s]*$/.test(question)) {
+            reply = {answer:"**网页可免费查询公开持仓**\n可以按基金类别查看持仓策略数排名，也可用六位基金代码查看持有策略名单。结果附披露日期和可点击的名单。\n例如「哪些债券基金被策略持有次数最多，给出前五」或「哪些投顾策略持有005562」。\n私募导出、多条件筛选和开放式分析需要连接完整助手。"};
+          } else {
+            const module = await import("/basic_data/assets/tianyan-public-holdings.mjs?v=1");
+            const plan = module.parse(question);
+            if (plan) reply = await module.answer(plan);
+          }
+          if (reply) {
+            if (generation !== version) return;
+            publicTasks = [...publicTasks,{id:crypto.randomUUID(), created_at:Date.now()/1000, status:"completed", question, answer:reply.answer}].slice(-12);
+            savePublic(); showNotice(""); render(cloudTasks); state.textContent = publicState;
+            if (input.value.trim() === question) input.value = "";
+            return;
+          }
+        } catch (_) { publicReadFailed = true; }
+        if (generation !== version) return;
+      }
       await connect(); if (generation !== version) return;
       owner = session;
       const health = await request("/v1/health?view=presence"); if (generation !== version || session !== owner) return;
@@ -395,8 +434,8 @@
       activeTasks = active(task) ? [task] : []; taskConnectionOk = true; submitting = false; controls(); await refresh();
     } catch (error) {
       if (generation !== version || (owner && session && owner !== session)) return;
-      taskConnectionOk = false; setHealth(false); showNotice(error.message);
-      if (opened) timer = setTimeout(session ? refresh : open, 4000);
+      taskConnectionOk = false; setHealth(false);
+      showNotice(publicEnabled ? (publicReadFailed ? "本批公开持仓暂时无法读取，完整分析也暂时离线。问题已保留，可重试。" : "这道题需要完整分析，当前中转暂时不可用。问题已保留，可重试或另提公开持仓问题。") : error.message);
     } finally {
       if (generation === version) { submitting = false; controls(); }
     }
@@ -404,6 +443,7 @@
   input.onkeydown = event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); form.requestSubmit(); } };
   logout.onclick = () => {
     clearTimeout(timer); ++generation; ++refreshId; connecting = null;
+    publicTasks = []; cloudTasks = []; savePublic();
     session = null; activeTasks = []; submitting = false; workerOnline = null; taskConnectionOk = true; persist();
     showNotice(""); controls(); open();
   };
@@ -428,6 +468,10 @@
   indicators.push({trigger:healthBadge,dot:statusDot,label:statusLabel});
   function setHealth(online){
     workerOnline = online; controls();
+    if (!online && publicEnabled) {
+      for (const {trigger,label} of indicators) {trigger.dataset.online="unknown";label.textContent="公开查询";trigger.title=publicState;}
+      healthBadge.setAttribute("aria-label",publicState);state.textContent=publicState;return;
+    }
     for(const {trigger,label} of indicators){trigger.dataset.online=String(online);label.textContent=online?'在线':'离线';trigger.title=online?'AI助手后台在线':'后台不在线，请联系mjx启动ai助手服务';}
     healthBadge.setAttribute('aria-label',online?'AI助手后台在线':'后台不在线，请联系mjx启动ai助手服务');
     if(!online)state.textContent='后台不在线，请联系mjx启动ai助手服务';
@@ -437,7 +481,11 @@
     try{const response=await fetch(api+'/v1/health?view=presence',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)throw Error('health');const health=await response.json();setHealth(health.worker_online===true);}
     catch{setHealth(false);}
   }
-  if(api && !previewCrossOriginApi && !mirrorAssistant){if(!document.hidden)checkHealth();document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);}else if(opened){if(session)refresh();else open();}else{checkHealth();}});}
+  if(publicEnabled) {
+    setHealth(false);
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer);else if(opened && session && activeTasks.length)refresh();});
+  }
+  else if(api && !previewCrossOriginApi && !mirrorAssistant){if(!document.hidden)checkHealth();document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);}else if(opened){if(session)refresh();else open();}else{checkHealth();}});}
   else setHealth(false);
   if(mirrorAssistant){workerOnline=null;for(const {trigger,label} of indicators){label.textContent='主站服务';trigger.title='在主站使用 AI 助手';trigger.dataset.online='unknown';}state.textContent='请在主站使用 AI 助手';}
 })();
