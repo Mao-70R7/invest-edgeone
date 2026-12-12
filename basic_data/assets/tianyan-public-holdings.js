@@ -1,6 +1,6 @@
 // Only questions whose complete scope can be evaluated on the published snapshot are accepted.
 const types = [
-  ["pure_bond", "纯债基金", /纯债(?:券)?(?:型|类)?基金/], ["equity", "权益基金", /(?:权益|股票)(?:型|类)?基金/],
+  ["pure_bond", "纯债基金", /纯债(?:券)?(?:型|类)?基金/], ["equity", "权益基金", /权益(?:型|类)?基金/],
   ["bond", "债券基金", /债券(?:型|类)?基金/], ["cash", "货币基金", /货币(?:型|类)?基金/],
   ["mixed", "混合基金", /混合(?:型|类)?基金/], ["index", "指数基金", /指数(?:型|类)?基金/],
   ["qdii", "QDII基金", /qdii(?:类)?基金/i], ["fof", "FOF基金", /fof(?:类)?基金/i],

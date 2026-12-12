@@ -77,7 +77,7 @@
     "preservedPublishBytes": 12844857
   },
   "fileCount": 4180,
-  "totalBytes": 362031700,
+  "totalBytes": 362031689,
   "files": [
     {
       "path": ".gitattributes",
@@ -4146,8 +4146,8 @@
     },
     {
       "path": "basic_data/assets/tianyan-public-holdings.js",
-      "size": 6948,
-      "sha256": "9049c3ea5c15a4ab3cad7e2d20574ec7944a8d868ee9f3e133bbaf3481e0c538"
+      "size": 6937,
+      "sha256": "135a302f3281036a05eae6b71d56edc4d96aeedece1203415756ed2d1edece2a"
     },
     {
       "path": "basic_data/assets/tianyan-public-holdings.mjs",
@@ -20982,5 +20982,5 @@
   ],
   "performanceContractVersion": 1,
   "assistantBuildId": "public-holdings-7562674983fa",
-  "assistantPublishedAt": "2026-12-12T10:00:33+08:00"
+  "assistantPublishedAt": "2026-12-12T10:03:11+08:00"
 }
