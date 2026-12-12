@@ -7,7 +7,7 @@
     "productCount": 16149,
     "detailFileCount": 16149,
     "fileCountExcludingManifest": 7577,
-    "totalBytesExcludingManifest": 377420190,
+    "totalBytesExcludingManifest": 377422017,
     "rawDetailBytes": 2285282697,
     "compressedDetailBytes": 262226371,
     "maxCompressedDetailBytes": 546942
@@ -155,13 +155,13 @@
     },
     {
       "path": "assets/tianyan-assistant.js",
-      "size": 28252,
-      "sha256": "46f27fe4b16229eeaca1b717bc2dbc92606ed8016dda429e235c2b67d60fb205"
+      "size": 30193,
+      "sha256": "f8e9a301ea2ff9ad859bc8a5b2fca744e0cde963e73ab07d924ffb617854b35d"
     },
     {
       "path": "awards.html",
-      "size": 152859,
-      "sha256": "268d6e1ebc3e868f26a5f45f8a963b06a95dacf5f3e8aa6d8c1a7002da01dc48"
+      "size": 152835,
+      "sha256": "4894628125a4dd5e1f3eb6dcbdcb062b3487209aedf4eea77b360ae8b1008c65"
     },
     {
       "path": "cmb-review.json",
@@ -37840,23 +37840,23 @@
     },
     {
       "path": "detail.html",
-      "size": 181695,
-      "sha256": "34b13f617579d2b6cfd9527c909d5d9f320b9fb62f81a3506f3a216148d142a6"
+      "size": 181701,
+      "sha256": "88498d1ab87dcd2aa9a43fe9699ccf45bfb43c942d72b689fbfb23ce8d8a9140"
     },
     {
       "path": "gffunds-manager.html",
-      "size": 122820,
-      "sha256": "e48927c1ba56404833c5b1741a0763a1dfd1e665235e23bd4cd175fc37977357"
+      "size": 122796,
+      "sha256": "4af346d8c6e05f69b8d40ebb84264eba40c0cc6f1f19894db6e91d4b18921747"
     },
     {
       "path": "gffunds.html",
-      "size": 122770,
-      "sha256": "d684f35cdb8c9046c9478d4cc50bcffd1b8af8ddf147eeb622d8b9ccec8f00b4"
+      "size": 122746,
+      "sha256": "671192c48e31b99b961fc69903e040e8771460a85566a740a8e35b921de30a0c"
     },
     {
       "path": "index.html",
-      "size": 189748,
-      "sha256": "ede9766747a7d0280996db96b4766ed68053f986cdb8498f15190d51f3693bea"
+      "size": 189724,
+      "sha256": "c6283f2799877c140f7ff51c4fe0eaa716a719506d874475c9d39e129227eebe"
     },
     {
       "path": "manifest.js",
@@ -37880,8 +37880,8 @@
     },
     {
       "path": "products.html",
-      "size": 5975,
-      "sha256": "8ccc88679135042b9f86050553151c2cf2b0ff4ffe47e721af61bb74c5089412"
+      "size": 5951,
+      "sha256": "08855d5bd45e0d14815533e614a9ed2aa8bfde4c3c8afa2e055485dc34c5c2af"
     },
     {
       "path": "reports.html",
