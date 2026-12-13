@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-14T02:36:33+08:00",
-  "packagedAt": "2026-12-14T03:34:35+08:00",
-  "runId": "20261214T023051736809_github_publish_3412",
+  "generatedAt": "2026-12-14T06:28:35+08:00",
+  "packagedAt": "2026-12-14T07:11:54+08:00",
+  "runId": "20261214T060710064515_github_publish_30268",
   "pages": [
     "index.html",
     "products.html",
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-12-14T02:36:33+08:00",
+    "generatedAt": "2026-12-14T06:28:35+08:00",
     "products": 2913,
     "issueCount": 3,
     "issueShare": 0.0010298661174047373,
@@ -115,7 +115,7 @@
     "originalColdP95Bytes": 27202,
     "bundledColdP50Bytes": 50585,
     "bundledColdP95Bytes": 62053,
-    "extraColdP95Bytes": 47032,
+    "extraColdP95Bytes": 47035,
     "maxExtraColdBytes": 58612
   },
   "anonymousDetailBundles": {
@@ -175,14 +175,14 @@
       "originalColdP95Bytes": 27202,
       "bundledColdP50Bytes": 50585,
       "bundledColdP95Bytes": 62053,
-      "extraColdP95Bytes": 47032,
+      "extraColdP95Bytes": 47035,
       "maxExtraColdBytes": 58612
     },
     "productTransport": {
       "products": 16160,
-      "bytes": 1821623,
-      "filterBytes": 79030,
-      "extraBytes": 8030786
+      "bytes": 1821567,
+      "filterBytes": 79023,
+      "extraBytes": 8024080
     },
     "analysisTransport": {
       "version": 2,
@@ -191,16 +191,16 @@
       "startDate": "2026-12-14",
       "endDate": "2026-12-29"
     },
-    "baselineCatalogBytes": 352553178,
-    "baselineCatalogGzipBytes": 40178441,
-    "encodedCatalogBytes": 94349540,
+    "baselineCatalogBytes": 352554031,
+    "baselineCatalogGzipBytes": 40177261,
+    "encodedCatalogBytes": 94348701,
     "routeDataGzipBytes": {
-      "catalog": 13802321,
-      "products": 1821623,
-      "overview": 647660,
-      "peers": 8128753,
-      "detail-index": 4220907,
-      "awards-zone": 600909
+      "catalog": 13797110,
+      "products": 1821567,
+      "overview": 647654,
+      "peers": 8128392,
+      "detail-index": 4220767,
+      "awards-zone": 600910
     }
   },
   "scatterControls": {
