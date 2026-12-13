@@ -1,6 +1,6 @@
 {
   "status": "ready",
-  "generatedAt": "2026-12-13T13:38:36+08:00",
+  "generatedAt": "2026-12-13T15:22:37+08:00",
   "checks": {
     "pageCount": 7,
     "detailFileCount": 16160,
@@ -46,7 +46,7 @@
     "cmbPublication": "cmb_display_20260911_v1",
     "cmbQuality": {
       "version": "cmb_display_20260911_v1",
-      "generatedAt": "2026-12-13T13:00:15+08:00",
+      "generatedAt": "2026-12-13T14:44:06+08:00",
       "products": 2913,
       "issueCount": 3,
       "issueShare": 0.0010298661174047373,
@@ -149,9 +149,9 @@
     "authenticatedPerformanceAnalyticsIncluded": true,
     "restrictedAnalyticsDetailCount": 7726,
     "restrictedRawDataIncluded": false,
-    "rawDetailBytes": 2286946422,
-    "compressedDetailBytes": 262383278,
-    "compressionRatio": 0.114731,
+    "rawDetailBytes": 2286960522,
+    "compressedDetailBytes": 262386506,
+    "compressionRatio": 0.114732,
     "maxCompressedDetailBytes": 547687,
     "maxCompressedDetailFile": "anonymous/bc.js.gz",
     "oversizedFileCount": 0
