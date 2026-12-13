@@ -22,8 +22,8 @@
   },
   "productTransport": {
     "products": 16160,
-    "bytes": 1821621,
-    "filterBytes": 79027,
+    "bytes": 1821623,
+    "filterBytes": 79030,
     "extraBytes": 8030786
   },
   "analysisTransport": {
@@ -34,14 +34,14 @@
     "endDate": "2026-12-29"
   },
   "baselineCatalogBytes": 352553178,
-  "baselineCatalogGzipBytes": 40178429,
+  "baselineCatalogGzipBytes": 40178441,
   "encodedCatalogBytes": 94349540,
   "routeDataGzipBytes": {
-    "catalog": 13802304,
-    "products": 1821621,
-    "overview": 647658,
-    "peers": 8128752,
-    "detail-index": 4220902,
-    "awards-zone": 600906
+    "catalog": 13802321,
+    "products": 1821623,
+    "overview": 647660,
+    "peers": 8128753,
+    "detail-index": 4220907,
+    "awards-zone": 600909
   }
 }
