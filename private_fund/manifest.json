@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-16T01:27:21+08:00",
-  "packagedAt": "2026-12-16T02:06:12+08:00",
-  "runId": "20261216T011952321268_github_publish_31304",
+  "generatedAt": "2026-12-16T02:22:15+08:00",
+  "packagedAt": "2026-12-16T03:03:32+08:00",
+  "runId": "20261216T021818151340_github_publish_31304",
   "pages": [
     "index.html",
     "products.html",
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-12-16T01:27:21+08:00",
+    "generatedAt": "2026-12-16T02:22:15+08:00",
     "products": 2913,
     "issueCount": 3,
     "issueShare": 0.0010298661174047373,
@@ -180,8 +180,8 @@
     },
     "productTransport": {
       "products": 16163,
-      "bytes": 1807459,
-      "filterBytes": 79068,
+      "bytes": 1807460,
+      "filterBytes": 79073,
       "extraBytes": 7977009
     },
     "analysisTransport": {
@@ -192,15 +192,15 @@
       "endDate": "2026-12-31"
     },
     "baselineCatalogBytes": 352628980,
-    "baselineCatalogGzipBytes": 40075051,
+    "baselineCatalogGzipBytes": 40075053,
     "encodedCatalogBytes": 94132424,
     "routeDataGzipBytes": {
-      "catalog": 13671651,
-      "products": 1807459,
-      "overview": 643204,
-      "peers": 8018038,
-      "detail-index": 4199353,
-      "awards-zone": 598499
+      "catalog": 13671652,
+      "products": 1807460,
+      "overview": 643199,
+      "peers": 8018044,
+      "detail-index": 4199357,
+      "awards-zone": 598497
     }
   },
   "scatterControls": {

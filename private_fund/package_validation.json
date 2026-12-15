@@ -1,6 +1,6 @@
 {
   "status": "ready",
-  "generatedAt": "2026-12-16T02:06:38+08:00",
+  "generatedAt": "2026-12-16T03:03:58+08:00",
   "checks": {
     "pageCount": 7,
     "detailFileCount": 16163,
@@ -46,7 +46,7 @@
     "cmbPublication": "cmb_display_20260911_v1",
     "cmbQuality": {
       "version": "cmb_display_20260911_v1",
-      "generatedAt": "2026-12-16T01:27:21+08:00",
+      "generatedAt": "2026-12-16T02:22:15+08:00",
       "products": 2913,
       "issueCount": 3,
       "issueShare": 0.0010298661174047373,
