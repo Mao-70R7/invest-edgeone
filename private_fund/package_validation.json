@@ -1,6 +1,6 @@
 {
   "status": "ready",
-  "generatedAt": "2026-12-15T22:48:49+08:00",
+  "generatedAt": "2026-12-16T02:06:38+08:00",
   "checks": {
     "pageCount": 7,
     "detailFileCount": 16163,
@@ -14,15 +14,15 @@
       "bundleFiles": 3686,
       "bundledProducts": 12297,
       "maxActualGzipBytes": 64512,
-      "maxActualDecodedBytes": 770317,
+      "maxActualDecodedBytes": 770593,
       "originalDetailFiles": 13570,
       "detailTransportFiles": 4959,
       "filesSaved": 8611,
       "originalColdP50Bytes": 14990,
-      "originalColdP95Bytes": 27216,
+      "originalColdP95Bytes": 27219,
       "bundledColdP50Bytes": 50599,
       "bundledColdP95Bytes": 62031,
-      "extraColdP95Bytes": 47012,
+      "extraColdP95Bytes": 47013,
       "maxExtraColdBytes": 58637
     },
     "anonymousDetailBundleCount": 256,
@@ -46,7 +46,7 @@
     "cmbPublication": "cmb_display_20260911_v1",
     "cmbQuality": {
       "version": "cmb_display_20260911_v1",
-      "generatedAt": "2026-12-15T21:52:09+08:00",
+      "generatedAt": "2026-12-16T01:27:21+08:00",
       "products": 2913,
       "issueCount": 3,
       "issueShare": 0.0010298661174047373,
@@ -149,10 +149,10 @@
     "authenticatedPerformanceAnalyticsIncluded": true,
     "restrictedAnalyticsDetailCount": 7731,
     "restrictedRawDataIncluded": false,
-    "rawDetailBytes": 2290697623,
-    "compressedDetailBytes": 262745635,
-    "compressionRatio": 0.114701,
-    "maxCompressedDetailBytes": 548433,
+    "rawDetailBytes": 2291237954,
+    "compressedDetailBytes": 262792674,
+    "compressionRatio": 0.114695,
+    "maxCompressedDetailBytes": 548496,
     "maxCompressedDetailFile": "anonymous/bc.js.gz",
     "oversizedFileCount": 0
   }
