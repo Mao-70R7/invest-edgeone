@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vwaYKy9IkTztv3aCk78LoSyYKQ8++ZmLj2NPkEiyETY='; connect-src 'self'; img-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>私募产品业绩表 · 2026年12月11日 | 天眼私募</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#152d48;--navy:#0c2a4b;--blue:#145caa;--line:#dbe3eb;--muted:#536a80;--num:Arial,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button,input,select,.search{background:white;border:1px solid #cfdbe6;border-radius:6px;height:36px;padding:0 11px;font-size:13px}
+button:hover:not(:disabled),select:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.48;cursor:default}
+button{white-space:nowrap;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.scroller:focus-visible{outline:2px solid #4094e5;outline-offset:-2px}
+[hidden]{display:none!important}svg{flex:none;vertical-align:middle}
+header,.brand,.actions,.tools,.search,footer,.paging,.heading,.identity{display:flex;align-items:center}
+header{background:var(--navy);color:white;padding:0 25px;min-height:68px;justify-content:space-between;gap:14px}
+.brand{font-size:20px;font-weight:700;letter-spacing:1px;gap:9px}
+.identity{gap:20px}
+.identity>span{font-size:16px;padding-left:20px;border-left:1px solid #49637f;color:#f4f8ff}
+.identity time{font:14px var(--num);margin-left:10px;color:#c1d6e9;letter-spacing:.5px}
+.actions{gap:10px}
+.actions button{border-color:#7791ab;background:none;color:#fff;height:36px;padding:0 14px}
+.actions button:hover:not(:disabled){background:#224468;color:#fff;border-color:white}
+.actions #download{color:var(--navy);background:white;border-color:white;font-weight:600}
+.actions #download:hover{background:#e5f1ff}
+main{display:grid;grid-template-columns:206px minmax(0,1fr);flex:1;min-height:0}
+aside{background:#f5f8fb;border-right:1px solid var(--line);overflow-y:auto;padding:3px 12px 15px}
+aside h2{font-size:12px;letter-spacing:1px;color:#60758b;font-weight:500;margin:20px 12px 8px}
+aside button{display:flex;justify-content:space-between;width:100%;height:38px;background:transparent;border:0;text-align:left;margin:1px 0;font-size:14px}
+aside button:hover{background:#e9eff6}
+aside button[aria-current=true]{background:#dfebf9;color:#104e91;font-weight:bold;box-shadow:inset 3px 0 #176ac3}
+aside small{font:12px var(--num);color:#526b83}
+section{display:flex;flex-direction:column;min-height:0;min-width:0;padding:0 22px}
+.heading{padding:18px 0 4px;gap:14px;flex-wrap:wrap}
+h1{font-size:23px;font-weight:700;letter-spacing:.4px;line-height:1.4}
+#note,footer,#count{font-size:12px;color:var(--muted)}
+#note{line-height:1.6}
+#choose{display:none}
+#count{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools{gap:10px;padding:14px 0;flex-wrap:wrap}
+.tools select{max-width:200px}
+.search{display:flex;width:min(310px,100%);gap:7px;color:var(--muted)}
+.search:focus-within{border-color:var(--blue)}
+input[type=search]{border:0;background:transparent;outline:0;flex:1;padding:0;height:100%;color:var(--navy)}
+#clear{background:transparent;border:0;color:var(--blue)}
+#clear:disabled{color:#5b6c7c;opacity:.8}
+#gf[aria-pressed=true]{background:#fff1e5;color:#883d0d;border-color:#cb915f}
+.scroller{isolation:isolate;border:1px solid var(--line);border-radius:7px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#afc1d3 #f3f7fb}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px;text-align:left;line-height:1.45}
+th,td{height:40px;padding:7px 14px;border-bottom:1px solid #e6ebf1;vertical-align:middle;min-width:100px}
+th{position:sticky;top:0;background:#eaf1f8;z-index:3;color:#233f60;padding:0;border-bottom-color:#cbd9e8}
+th button{background:none;border:0;border-radius:0;height:42px;width:100%;padding:0 14px;justify-content:flex-start;gap:6px;font-weight:600}
+th button:hover{background:#dae9f8}
+th i{font:13px var(--num);color:#6f839a}
+th[aria-sort] i,th[aria-sort] button{color:var(--blue)}
+th.num button{justify-content:flex-end}
+th.num,td.num{text-align:right}
+td.num{font:14px var(--num);font-variant-numeric:tabular-nums}
+td{background:#fff}
+tr:nth-child(even) td{background:#f9fbfd}
+tr td.tint{background:#fff2e8}
+tbody tr:hover td{background:#ecf5ff}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 #d8e1eb,4px 0 6px -6px #527799}
+th:first-child{z-index:4}
+td:first-child{font-weight:600}
+.cell{white-space:normal;overflow-wrap:anywhere;min-width:148px;max-width:270px}
+td:first-child .cell{min-width:192px;max-width:245px}
+td.pos{color:#b72f32}
+td.neg{color:#17744b}
+td.nil{color:#77889b}
+a{color:#115a9f;text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+a span{margin-left:5px;font-size:12px;color:#537da7}
+.notes td{white-space:normal;line-height:1.8;padding:12px 14px}
+.notes td:first-child,.notes th:first-child{width:155px}
+.notes td:first-child .cell{min-width:0}
+.notes td:last-child .cell{max-width:none;min-width:0}
+#empty{text-align:center;color:var(--muted);padding:40px 8px}
+footer{padding:12px 0 14px;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.paging{gap:10px;white-space:nowrap}
+.paging button,.paging select{height:32px;font-size:12px}
+#page{max-width:115px}
+#status{margin:auto;text-align:center;padding:20px;line-height:1.8;color:#52677c}
+#status strong{display:block;color:var(--navy);font-size:20px;margin-bottom:8px}
+#retry{margin-top:12px}
+#message{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);z-index:10;padding:10px 18px;background:var(--navy);color:white;border-radius:6px;width:max-content;max-width:92vw}
+@media(max-width:1100px){main{grid-template-columns:181px minmax(0,1fr)}aside{padding-inline:7px}aside button{font-size:13px}section{padding:0 14px}.tools{gap:7px}.search{width:242px}.tools select{max-width:155px}.identity{gap:10px}.identity>span{padding-left:10px}header{padding:0 16px}}
+@media(max-width:920px){
+ main{display:flex;flex-direction:column}aside,h1{display:none}section{flex:1}
+ #choose{display:block;border:0;font-size:17px;font-weight:650;padding:0 4px 0 0;color:var(--navy);background:white;max-width:70%}
+ .heading{justify-content:space-between;gap:4px;padding:8px 0 5px}
+ .identity{display:block}.identity>span{display:block;padding:0;border:none;font-size:12px;color:#c6d7e9}
+ .identity time{font-size:12px;letter-spacing:0;margin-left:6px}
+ .brand{font-size:17px;gap:6px}.brand svg{width:23px;height:24px}
+ #note{font-size:11px}.tools{padding:10px 0}
+ footer{padding:8px 0}#footnote{display:none}.paging{margin-left:auto}
+}
+@media(max-width:650px){
+ section{padding:0 10px}header{padding:0 12px;gap:5px;min-height:64px}
+ .actions{gap:6px}.actions button{padding:0 9px;gap:4px;font-size:12px;height:36px}.actions svg{width:15px}
+ .identity>span{font-size:11px}.identity time{font-size:11px}
+ #note{display:none}
+ .tools{display:flex;padding:1px 0 9px;gap:6px}
+ .search{width:100%;height:36px}
+ #query{font-size:16px}
+ .tools select{flex:1;max-width:none;padding:0 3px;font-size:12px}
+ .tools button{padding:0 7px;font-size:12px}
+ td,th button{padding:7px 9px;font-size:12px}td.num{font-size:13px}td,th{min-width:86px}
+ td:first-child .cell{min-width:118px;max-width:134px}
+ td:first-child,th:first-child{max-width:145px;white-space:normal}
+ .notes td,.notes th{min-width:0;padding:8px}
+ .notes td:first-child,.notes th:first-child{width:90px}
+ .notes th{padding:0}.paging{justify-content:space-between;width:100%;gap:5px}.paging button,.paging select{padding:0 6px;height:36px}
+}
+@media(max-width:390px){.actions button{padding:0 7px}.actions svg{display:none}.tools button{padding:0 4px}#count{font-size:12px}}
+@media(max-height:510px){body{height:auto;min-height:100vh}section{min-height:490px}.scroller{height:300px;flex:auto;max-height:68vh}}
+</style>
+</head>
+<body>
+<header>
+ <div class="identity"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#8dc2ff" d="M2 24V10l6-3v17zm10 0V6l6-3v21z"/><path fill="#fff" d="M22 24V12l6-3v15zM2 27h26v2H2z"/></svg>天眼私募</div><span>私募产品业绩表<time datetime="2026-12-11">2026-12-11</time></span></div>
+ <div class="actions" hidden id="actions">
+ <button id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>复制链接</button>
+ <button id="download" title="下载全部 12 张工作表，筛选不影响下载内容"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载 XLS</span></button>
+ </div>
+</header>
+<div id="status" role="status"><strong>私募产品业绩表</strong><p id="info">正在打开 2026 年 12 月 11 日的工作簿…</p><button id="retry" hidden>重新加载</button><noscript>请启用浏览器脚本后打开完整分享链接。</noscript></div>
+<main hidden id="main">
+ <aside id="sheets" aria-label="工作表目录"></aside>
+ <section aria-label="工作表">
+  <div class="heading"><h1 id="title"></h1><select id="choose" aria-label="切换工作表"></select><span id="count" aria-live="polite"></span></div>
+  <p id="note"></p>
+  <div class="tools">
+   <label class="search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="搜索当前工作表" autocomplete="off"></label>
+   <select id="category" aria-label="业务大类"></select><select id="channel" aria-label="销售渠道"></select>
+   <button id="gf" aria-pressed="false">广发专户</button><button id="clear">重置</button>
+  </div>
+  <div id="scroll" class="scroller" tabindex="0" aria-label="表格可横向滚动查看更多指标">
+   <table id="grid"><thead id="head"></thead><tbody id="body"></tbody></table>
+   <div id="empty" hidden>没有匹配的记录，请调整条件或点击重置。</div>
+  </div>
+  <footer><span id="footnote">只读快照 · 点击列名排序，下载包含全表</span><div class="paging">
+   <select id="limit" aria-label="每页行数"><option value="30">30 行 / 页</option><option value="50">50 行 / 页</option><option value="100">100 行 / 页</option></select>
+   <button id="prev">上一页</button><select id="page" aria-label="跳转页码"></select><button id="next">下一页</button>
+  </div></footer>
+ </section>
+</main>
+<div id="message" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), number=n=>n.toLocaleString('zh-CN');
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const missing=x=>x==null||x===''||x==='--'||x==='—';
+let book,pass,sheet,columns,searchable,orange,order=[],page=0,sort=-1,dir=-1,onlyGF=false,timer;
+function notice(s){$('message').textContent=s;$('message').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('message').hidden=true,4100)}
+async function openData(name){
+ const url=name+'.bin';
+ let response;
+ for(let i=0;i<2;i++){
+  try{
+   response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000),cache:i?'reload':'default'});
+   if(!response.ok)throw new Error('fetch');
+   const b=new Uint8Array(await response.arrayBuffer());
+   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},pass,b.slice(12));
+   return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip')));
+  }catch(e){if(i||e.name==='OperationError')throw e}
+ }
+}
+async function download(){
+ const btn=$('download'),span=btn.querySelector('span');
+ btn.disabled=true;span.textContent='准备中…';
+ try{
+  const data=await (await openData('file-20261211')).arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!==book.sha||data.byteLength!==book.bytes)throw Error('integrity');
+  const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.ms-excel'}));a.download=book.filename;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+  notice('已请求下载全部 12 张工作表，请在浏览器下载列表查看。');
+ }catch(e){notice('文件未能下载，请在系统浏览器中重新打开完整链接并重试。')}
+ finally{btn.disabled=false;span.textContent='下载 XLS'}
+}
+function menu(){
+ const lines=['全量产品',null,null,'百亿管理人及广发专户',null,null,null,null,'样本核查',null,null,'统计说明'];
+ book.sheets.forEach((s,i)=>{
+  if(lines[i])$('sheets').append(el('h2',lines[i]));
+  const b=el('button',s.name);b.append(el('small',number(s.rows.length)));b.onclick=()=>select(i);
+  $('sheets').append(b);$('choose').add(new Option(s.name,i));
+ });
+}
+function options(id,name,all){
+ const select=$(id),j=sheet.head.indexOf(name);select.replaceChildren(new Option(all,''));
+ const opts=j<0?[]:Array.from(new Set(sheet.rows.map(r=>r[j]).filter(x=>!missing(x)&&x!=='合计')));
+ select.hidden=opts.length<2;
+ for(const v of opts)select.add(new Option(v,v));
+}
+const fold=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+function select(index){
+ sheet=book.sheets[index];orange=new Set(sheet.orange);
+ $('sheets').querySelectorAll('button').forEach((e,i)=>e.setAttribute('aria-current',String(index===i)));
+ $('choose').value=index;
+ $('title').textContent=sheet.name;$('note').textContent=sheet.note.replace('广发专户前八列标橙','广发专户基础信息标橙');
+ $('grid').className=sheet.name==='口径说明'?'notes':'';$('grid').setAttribute('aria-label',sheet.title);
+ $('query').placeholder=sheet.links.length?'搜索产品、管理人、投资经理':'搜索当前工作表';
+ options('category','业务大类','全部大类');options('channel','销售渠道','全部渠道');
+ $('gf').hidden=!orange.size;
+ const leading=sheet.links.length?['产品名称','近1月涨跌幅','今年以来涨跌幅','近1年涨跌幅','近1年最大回撤','产品规模','业务大类','销售渠道','管理人','投资经理']:sheet.name==='百亿管理人'?['名单简称','管理人','统计产品数']:[];
+ columns=[...new Set(leading.concat(sheet.head))].map(h=>{
+   const j=sheet.head.indexOf(h),numeric=sheet.rows.some(r=>typeof r[j]==='number');
+   return {h,j,numeric,percent:numeric&&!h.endsWith('样本数')&&/涨跌幅|最大回撤/.test(h)};
+ });
+ searchable=sheet.rows.map(r=>fold(r.filter(v=>typeof v==='string'&&!missing(v)).join('|')));
+ reset();
+}
+function reset(){
+ $('category').value='';$('channel').value='';$('query').value='';onlyGF=false;sort=-1;dir=-1;
+ $('scroll').scrollLeft=0;filter();
+}
+const collation=new Intl.Collator('zh-CN',{numeric:true});
+function filter(){
+ const q=$('query').value.trim().split(/\s+/).map(fold).filter(Boolean),a=$('category').value,b=$('channel').value;
+ const c=sheet.head.indexOf('业务大类'),k=sheet.head.indexOf('销售渠道');
+ $('gf').setAttribute('aria-pressed',String(onlyGF));
+ $('clear').disabled=!(a||b||q.length||onlyGF||sort>=0);
+ order=[];
+ sheet.rows.forEach((r,i)=>{
+  if((onlyGF&&!orange.has(i))||(a&&a!==r[c])||(b&&b!==r[k])||q.some(x=>!searchable[i].includes(x)))return;
+  order.push(i);
+ });
+ if(sort>=0)order.sort((i,j)=>{
+  const x=sheet.rows[i][sort],y=sheet.rows[j][sort];
+  if(missing(x)||missing(y))return Number(missing(x))-Number(missing(y));
+  return dir*(typeof x==='number'&&typeof y==='number'?x-y:collation.compare(x,y));
+ });
+ $('count').textContent=(order.length===sheet.rows.length?'共 '+number(order.length):number(order.length)+' / '+number(sheet.rows.length))+' 条';
+ const tr=el('tr');
+ for(const col of columns){
+  const {j,h,numeric}=col;
+  const th=el('th',null,numeric?'num':'');th.scope='col';
+  if(sort===j)th.setAttribute('aria-sort',dir>0?'ascending':'descending');
+  const label=h==='产品规模'?'产品规模（亿元）':h;
+  const b=el('button',label);b.append(el('i',sort===j?(dir>0?'↑':'↓'):'↕'));
+  b.onclick=()=>{if(sort===j&&dir===(numeric?1:-1))sort=-1;else{dir=sort===j?-dir:(numeric?-1:1);sort=j}filter();$('head').querySelectorAll('button')[columns.indexOf(col)].focus({preventScroll:true})};
+  th.append(b);tr.append(th);
+ }
+ $('head').replaceChildren(tr);paginate();
+}
+function paginate(){
+ page=0;const n=Math.max(1,Math.ceil(order.length/+$('limit').value));
+ const list=document.createDocumentFragment();
+ for(let i=0;i<n;i++)list.append(new Option((i+1)+' / '+n,i));
+ $('page').replaceChildren(list);paint();
+}
+function paint(){
+ const l=+$('limit').value,start=page*l;
+ $('page').value=page;$('prev').disabled=!page;$('next').disabled=start+l>=order.length;
+ $('empty').hidden=!!order.length;$('page').disabled=!order.length;
+ const block=document.createDocumentFragment();
+ for(const i of order.slice(start,start+l)){
+  const row=sheet.rows[i],tr=el('tr');
+  for(const {j,h,numeric,percent} of columns){
+   const v=row[j],td=el('td',null,numeric?'num':'');
+   if(orange.has(i)&&j<8)td.classList.add('tint');
+   if(missing(v)){td.textContent='—';td.classList.add('nil')}
+   else if(typeof v==='number'){
+    if(percent){
+     const dd=h.includes('最大回撤');
+     if(v!==0)td.classList.add(dd||v<0?'neg':'pos');
+     td.textContent=(!dd&&v>0?'+':'')+(100*v).toFixed(2)+'%';
+     td.title=(100*v).toFixed(6)+'%';
+    }else if(h==='产品规模'){td.textContent=v.toLocaleString('zh-CN',{minimumFractionDigits:4,maximumFractionDigits:4});td.title=v+' 亿元'}
+    else td.textContent=number(v);
+   }else{
+    const link=sheet.links[i]&&(h==='产品名称'||h==='天眼系统链接');
+    const wrap=el('div',null,/日期/.test(h)||h==='天眼系统链接'?'':'cell');
+    if(link){
+     const a=el('a',v);a.href=sheet.links[i];a.target='_blank';a.rel='noopener noreferrer';a.title='在天眼私募查看产品详情';a.append(el('span','↗'));wrap.append(a);
+    }else wrap.textContent=v;
+    td.append(wrap);
+   }
+   tr.append(td);
+  }
+  block.append(tr);
+ }
+ $('body').replaceChildren(block);$('scroll').scrollTop=0;
+}
+$('query').oninput=filter;$('category').onchange=filter;$('channel').onchange=filter;
+$('gf').onclick=()=>{onlyGF=!onlyGF;filter()};$('clear').onclick=reset;
+$('choose').onchange=e=>select(+e.target.value);
+$('prev').onclick=()=>{page--;paint()};$('next').onclick=()=>{page++;paint()};
+$('page').onchange=e=>{page=+e.target.value;paint()};$('limit').onchange=paginate;
+$('download').onclick=download;
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);notice('链接已复制。持完整链接即可查看、下载，请仅分享给指定收件人。')}
+ catch{window.prompt('请复制完整分享链接，仅发送给指定收件人。',location.href)}
+};
+$('retry').onclick=()=>location.reload();
+window.addEventListener('hashchange',()=>location.reload());
+(async()=>{
+ const token=location.hash.slice(1);
+ const invalid='请向分享人索取完整链接，复制时请保留 # 及其后的全部字符。';
+ if(!/^[\w-]{43}$/.test(token)){$('info').textContent=invalid;return}
+ if(!window.crypto?.subtle||!window.DecompressionStream||!AbortSignal.timeout){$('info').textContent='请在新版 Chrome、Edge 或 Safari 浏览器中打开此链接。';return}
+ try{
+  const bytes=Uint8Array.from(atob(token.replace(/_/g,'/').replace(/-/g,'+')+'='),x=>x.charCodeAt(0));
+  pass=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+  book=await (await openData('table-20261211')).json();
+  menu();select(2);$('main').hidden=false;$('actions').hidden=false;$('status').hidden=true;
+ }catch(e){$('info').textContent=e.name==='OperationError'?invalid:'工作表暂时未加载，请检查网络后重试。';$('retry').hidden=false}
+})();
+</script>
+</body>
+</html>
