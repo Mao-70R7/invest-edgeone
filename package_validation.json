@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-18T15:53:16+08:00",
+  "status": "ready",
+  "checks": {
+    "monthlyRebalanceMonthCount": 12,
+    "strategySummaryCount": 2720,
+    "strategyDetailCount": 2720,
+    "strategyDetailMissingCount": 0,
+    "strategyDetailParseErrorCount": 0,
+    "strategyDetailDeclaredIncompleteCount": 794,
+    "strategyDetailWithoutHoldingCount": 478,
+    "strategyDetailWithoutCurveCount": 477,
+    "strategyDetailReferencedFundCount": 6459,
+    "selectedFundCount": 0,
+    "enhancedFundDetailCount": 0,
+    "baseOnlyFundCount": 0,
+    "brokenFundDetailCount": 0,
+    "forbiddenFundDetailPageCount": 0,
+    "forbiddenFundDetailFileCount": 0,
+    "strategyDetailSourceCount": 2720,
+    "strategyDetailDeclaredCompleteCount": 1926,
+    "activeStrategyCount": 2138,
+    "activeStrategyWithoutCurveCount": 344,
+    "currentHoldingStrategyCount": 2215,
+    "currentHoldingFundReferenceCount": 39345,
+    "currentHoldingRankMissingReferenceCount": 363,
+    "activeCurrentHoldingRankMissingReferenceCount": 340,
+    "inactiveCurrentHoldingRankMissingReferenceCount": 23,
+    "currentHoldingScaleErrorReferenceCount": 0,
+    "historyRebalanceStrategyCount": 2055,
+    "assessedHistoryRebalanceStrategyCount": 1727,
+    "unassessedHistoryRebalanceStrategyCount": 328,
+    "officialPerformanceImageReferenceCount": 0,
+    "officialPerformanceImageInvalidReferenceCount": 0,
+    "officialPerformanceImageMissingSourceAssetCount": 0,
+    "currentHolding近一月RankedReferenceCount": 39032,
+    "currentHolding近三月RankedReferenceCount": 39044,
+    "currentHolding近6月RankedReferenceCount": 39045,
+    "currentHolding近1年RankedReferenceCount": 39000,
+    "officialPerformanceImagePublishedAssetCount": 0,
+    "officialPerformanceImageMissingPublishedAssetCount": 0,
+    "fundDetailParsedCount": 0,
+    "fundDetailNavChartCount": 0,
+    "fundDetailNavChartMissingCount": 0,
+    "fundDetailBenchmarkChartCount": 0,
+    "fundDetailChartScaleErrorCount": 0,
+    "fundDetailParseErrorCount": 0,
+    "holdingSnapshotSourceRowCount": 534370,
+    "holdingSnapshotPublishedRowCount": 129717,
+    "holdingSnapshotStrategyCount": 2134,
+    "auditModelBundleCount": 731,
+    "auditReusedModelBundleCount": 0,
+    "auditModelBundleBytes": 102422014,
+    "auditLooseModelWritesAvoidedBytes": 101512942,
+    "strategy-lookthroughFileCount": 834,
+    "strategy-lookthroughBytes": 151255991,
+    "monthly-rebalance-reportsFileCount": 14,
+    "monthly-rebalance-reportsBytes": 21264237,
+    "lookthroughWrapperCloneBytesAvoided": 0
+  },
+  "policy": {
+    "blockingZeroChecks": [
+      "strategyDetailMissingCount",
+      "strategyDetailParseErrorCount",
+      "officialPerformanceImageInvalidReferenceCount",
+      "officialPerformanceImageMissingSourceAssetCount",
+      "officialPerformanceImageMissingPublishedAssetCount",
+      "forbiddenFundDetailPageCount",
+      "forbiddenFundDetailFileCount",
+      "currentHoldingScaleErrorReferenceCount"
+    ],
+    "warningOnlyChecks": [
+      "activeCurrentHoldingRankMissingReferenceCount"
+    ],
+    "warningCounts": {
+      "activeCurrentHoldingRankMissingReferenceCount": 340
+    }
+  },
+  "warnings": [
+    {
+      "type": "source_strategy_data_incomplete",
+      "count": 794,
+      "note": "源数据已明确标记不完整，发布集保留真实缺失状态，不做推测补齐。"
+    },
+    {
+      "type": "active_strategy_without_curve",
+      "count": 344,
+      "note": "活跃策略没有任何可画曲线时保留真实缺失状态；正常披露策略应为0。"
+    },
+    {
+      "type": "current_holding_rank_missing",
+      "count": 363,
+      "activeCount": 340,
+      "inactiveCount": 23,
+      "note": "同类排名缺失属于可披露的覆盖率缺口，不阻断其他准确数据发布；页面不把缺失仓位计为前50%。"
+    },
+    {
+      "type": "history_rebalance_unassessed",
+      "count": 328,
+      "note": "历史事件仅为建仓或底层净值不足时不计算胜率，页面展示具体原因。"
+    }
+  ],
+  "pageVersionValidation": {
+    "status": "passed",
+    "buildId": "minimal-84dfdf62b865",
+    "pageCount": 18
+  },
+  "monthlyRebalanceValidation": {
+    "status": "passed",
+    "monthCount": 12,
+    "latestMonth": "2026-11",
+    "databaseRecomputed": true
+  },
+  "sourceValidation": {
+    "status": "passed",
+    "validatedAt": "2026-12-18T22:46:05+08:00",
+    "databasePath": "E:\\天眼系统\\数据库\\analysis_zh_current.sqlite",
+    "dbIndependentRecompute": true,
+    "checksComplete": true,
+    "inputSnapshotAudit": null,
+    "errorCount": 0
+  }
+}
