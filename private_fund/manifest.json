@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-19T00:27:33+08:00",
-  "packagedAt": "2026-12-19T01:38:25+08:00",
-  "runId": "20261219T001609666092_github_publish_29320",
+  "generatedAt": "2026-12-19T19:44:34+08:00",
+  "packagedAt": "2026-12-19T20:45:44+08:00",
+  "runId": "20261219T193306661061_github_publish_29320",
   "pages": [
     "index.html",
     "products.html",
@@ -31,8 +31,8 @@
   "counts": {
     "catalogProducts": 16173,
     "detailFiles": 16173,
-    "defaultScatterPlottable": 11282,
-    "defaultScatterEvidenceRail": 4891,
+    "defaultScatterPlottable": 11283,
+    "defaultScatterEvidenceRail": 4890,
     "sourceProducts": {
       "ciccwm_app": 1060,
       "cmb_private_investment": 2913,
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-12-19T00:27:33+08:00",
+    "generatedAt": "2026-12-19T19:44:34+08:00",
     "products": 2913,
     "issueCount": 3,
     "issueShare": 0.0010298661174047373,
@@ -97,25 +97,25 @@
     "missingRule": "every_non_plottable_product_is_rendered_in_evidence_rail"
   },
   "detailFileCount": 16173,
-  "detailTransportFileCount": 4959,
+  "detailTransportFileCount": 4960,
   "detailBundling": {
     "version": 1,
     "maxProducts": 4,
     "maxGzipBytes": 65536,
     "maxDecodedBytes": 786432,
     "keepIndividualAtBytes": 32768,
-    "bundleFiles": 3689,
-    "bundledProducts": 12308,
-    "maxActualGzipBytes": 64512,
+    "bundleFiles": 3691,
+    "bundledProducts": 12309,
+    "maxActualGzipBytes": 64553,
     "maxActualDecodedBytes": 772002,
     "originalDetailFiles": 13578,
-    "detailTransportFiles": 4959,
-    "filesSaved": 8619,
-    "originalColdP50Bytes": 14986,
+    "detailTransportFiles": 4960,
+    "filesSaved": 8618,
+    "originalColdP50Bytes": 14991,
     "originalColdP95Bytes": 27234,
-    "bundledColdP50Bytes": 50585,
-    "bundledColdP95Bytes": 62017,
-    "extraColdP95Bytes": 47004,
+    "bundledColdP50Bytes": 50588,
+    "bundledColdP95Bytes": 62012,
+    "extraColdP95Bytes": 47000,
     "maxExtraColdBytes": 58684
   },
   "anonymousDetailBundles": {
@@ -164,25 +164,25 @@
       "maxGzipBytes": 65536,
       "maxDecodedBytes": 786432,
       "keepIndividualAtBytes": 32768,
-      "bundleFiles": 3689,
-      "bundledProducts": 12308,
-      "maxActualGzipBytes": 64512,
+      "bundleFiles": 3691,
+      "bundledProducts": 12309,
+      "maxActualGzipBytes": 64553,
       "maxActualDecodedBytes": 772002,
       "originalDetailFiles": 13578,
-      "detailTransportFiles": 4959,
-      "filesSaved": 8619,
-      "originalColdP50Bytes": 14986,
+      "detailTransportFiles": 4960,
+      "filesSaved": 8618,
+      "originalColdP50Bytes": 14991,
       "originalColdP95Bytes": 27234,
-      "bundledColdP50Bytes": 50585,
-      "bundledColdP95Bytes": 62017,
-      "extraColdP95Bytes": 47004,
+      "bundledColdP50Bytes": 50588,
+      "bundledColdP95Bytes": 62012,
+      "extraColdP95Bytes": 47000,
       "maxExtraColdBytes": 58684
     },
     "productTransport": {
       "products": 16173,
-      "bytes": 1816221,
-      "filterBytes": 79091,
-      "extraBytes": 8006689
+      "bytes": 1822182,
+      "filterBytes": 79060,
+      "extraBytes": 8037804
     },
     "analysisTransport": {
       "version": 2,
@@ -191,16 +191,16 @@
       "startDate": "2026-12-19",
       "endDate": "2027-01-03"
     },
-    "baselineCatalogBytes": 352752350,
-    "baselineCatalogGzipBytes": 40127731,
-    "encodedCatalogBytes": 94268614,
+    "baselineCatalogBytes": 352769478,
+    "baselineCatalogGzipBytes": 40179478,
+    "encodedCatalogBytes": 94406737,
     "routeDataGzipBytes": {
-      "catalog": 13735169,
-      "products": 1816221,
-      "overview": 645809,
-      "peers": 8085648,
-      "detail-index": 4212480,
-      "awards-zone": 600217
+      "catalog": 13806846,
+      "products": 1822182,
+      "overview": 648133,
+      "peers": 8144357,
+      "detail-index": 4223062,
+      "awards-zone": 601316
     }
   },
   "scatterControls": {

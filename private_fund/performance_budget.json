@@ -6,25 +6,25 @@
     "maxGzipBytes": 65536,
     "maxDecodedBytes": 786432,
     "keepIndividualAtBytes": 32768,
-    "bundleFiles": 3689,
-    "bundledProducts": 12308,
-    "maxActualGzipBytes": 64512,
+    "bundleFiles": 3691,
+    "bundledProducts": 12309,
+    "maxActualGzipBytes": 64553,
     "maxActualDecodedBytes": 772002,
     "originalDetailFiles": 13578,
-    "detailTransportFiles": 4959,
-    "filesSaved": 8619,
-    "originalColdP50Bytes": 14986,
+    "detailTransportFiles": 4960,
+    "filesSaved": 8618,
+    "originalColdP50Bytes": 14991,
     "originalColdP95Bytes": 27234,
-    "bundledColdP50Bytes": 50585,
-    "bundledColdP95Bytes": 62017,
-    "extraColdP95Bytes": 47004,
+    "bundledColdP50Bytes": 50588,
+    "bundledColdP95Bytes": 62012,
+    "extraColdP95Bytes": 47000,
     "maxExtraColdBytes": 58684
   },
   "productTransport": {
     "products": 16173,
-    "bytes": 1816221,
-    "filterBytes": 79091,
-    "extraBytes": 8006689
+    "bytes": 1822182,
+    "filterBytes": 79060,
+    "extraBytes": 8037804
   },
   "analysisTransport": {
     "version": 2,
@@ -33,15 +33,15 @@
     "startDate": "2026-12-19",
     "endDate": "2027-01-03"
   },
-  "baselineCatalogBytes": 352752350,
-  "baselineCatalogGzipBytes": 40127731,
-  "encodedCatalogBytes": 94268614,
+  "baselineCatalogBytes": 352769478,
+  "baselineCatalogGzipBytes": 40179478,
+  "encodedCatalogBytes": 94406737,
   "routeDataGzipBytes": {
-    "catalog": 13735169,
-    "products": 1816221,
-    "overview": 645809,
-    "peers": 8085648,
-    "detail-index": 4212480,
-    "awards-zone": 600217
+    "catalog": 13806846,
+    "products": 1822182,
+    "overview": 648133,
+    "peers": 8144357,
+    "detail-index": 4223062,
+    "awards-zone": 601316
   }
 }
