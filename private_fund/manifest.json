@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "generatedAt": "2026-12-21T23:27:52+08:00",
-  "packagedAt": "2026-12-22T00:40:39+08:00",
-  "runId": "20261221T224859249977_github_publish_4304",
+  "generatedAt": "2026-12-22T07:19:09+08:00",
+  "packagedAt": "2026-12-22T08:25:44+08:00",
+  "runId": "20261222T065215159655_github_publish_3420",
   "pages": [
     "index.html",
     "products.html",
@@ -31,8 +31,8 @@
   "counts": {
     "catalogProducts": 16174,
     "detailFiles": 16174,
-    "defaultScatterPlottable": 11284,
-    "defaultScatterEvidenceRail": 4890,
+    "defaultScatterPlottable": 11286,
+    "defaultScatterEvidenceRail": 4888,
     "sourceProducts": {
       "ciccwm_app": 1060,
       "cmb_private_investment": 2913,
@@ -70,7 +70,7 @@
   "cmbPublication": "cmb_display_20260911_v1",
   "cmbQuality": {
     "version": "cmb_display_20260911_v1",
-    "generatedAt": "2026-12-21T23:27:52+08:00",
+    "generatedAt": "2026-12-22T07:19:09+08:00",
     "products": 2913,
     "issueCount": 3,
     "issueShare": 0.0010298661174047373,
@@ -106,16 +106,16 @@
     "keepIndividualAtBytes": 32768,
     "bundleFiles": 3691,
     "bundledProducts": 12309,
-    "maxActualGzipBytes": 64573,
+    "maxActualGzipBytes": 64557,
     "maxActualDecodedBytes": 772865,
     "originalDetailFiles": 13579,
     "detailTransportFiles": 4961,
     "filesSaved": 8618,
-    "originalColdP50Bytes": 14991,
+    "originalColdP50Bytes": 14997,
     "originalColdP95Bytes": 27239,
-    "bundledColdP50Bytes": 50610,
-    "bundledColdP95Bytes": 62020,
-    "extraColdP95Bytes": 46999,
+    "bundledColdP50Bytes": 50603,
+    "bundledColdP95Bytes": 62010,
+    "extraColdP95Bytes": 47023,
     "maxExtraColdBytes": 58699
   },
   "anonymousDetailBundles": {
@@ -166,23 +166,23 @@
       "keepIndividualAtBytes": 32768,
       "bundleFiles": 3691,
       "bundledProducts": 12309,
-      "maxActualGzipBytes": 64573,
+      "maxActualGzipBytes": 64557,
       "maxActualDecodedBytes": 772865,
       "originalDetailFiles": 13579,
       "detailTransportFiles": 4961,
       "filesSaved": 8618,
-      "originalColdP50Bytes": 14991,
+      "originalColdP50Bytes": 14997,
       "originalColdP95Bytes": 27239,
-      "bundledColdP50Bytes": 50610,
-      "bundledColdP95Bytes": 62020,
-      "extraColdP95Bytes": 46999,
+      "bundledColdP50Bytes": 50603,
+      "bundledColdP95Bytes": 62010,
+      "extraColdP95Bytes": 47023,
       "maxExtraColdBytes": 58699
     },
     "productTransport": {
       "products": 16174,
-      "bytes": 1821781,
-      "filterBytes": 79035,
-      "extraBytes": 8032675
+      "bytes": 1817599,
+      "filterBytes": 79042,
+      "extraBytes": 8009146
     },
     "analysisTransport": {
       "version": 2,
@@ -191,16 +191,16 @@
       "startDate": "2026-12-22",
       "endDate": "2027-01-06"
     },
-    "baselineCatalogBytes": 352782692,
-    "baselineCatalogGzipBytes": 40178313,
-    "encodedCatalogBytes": 94411586,
+    "baselineCatalogBytes": 352789741,
+    "baselineCatalogGzipBytes": 40143661,
+    "encodedCatalogBytes": 94389637,
     "routeDataGzipBytes": {
-      "catalog": 13792940,
-      "products": 1821781,
-      "overview": 647759,
-      "peers": 8138383,
-      "detail-index": 4223394,
-      "awards-zone": 600710
+      "catalog": 13742968,
+      "products": 1817599,
+      "overview": 645932,
+      "peers": 8099594,
+      "detail-index": 4215330,
+      "awards-zone": 599902
     }
   },
   "scatterControls": {
