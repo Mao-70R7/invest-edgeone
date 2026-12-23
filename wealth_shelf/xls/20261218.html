@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-37xwnRxHKXejX2YIJmhzsPQyF2D5hFXn/Ihht3bnDaA='; connect-src 'self'; img-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-JS9M7z0klvYJzBkKQtX+BURtmljrhJZNwbrwFaSpc/s='; connect-src 'self'; img-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>私募产品业绩表 · 2026年12月18日 | 天眼私募</title>
 <link rel="icon" href="data:,">
 <style>
@@ -179,7 +179,7 @@ async function download(){
  const btn=$('download'),span=btn.querySelector('span');
  btn.disabled=true;span.textContent='准备中…';
  try{
-  const data=await (await openData('file-20261218-r20261223')).arrayBuffer();
+  const data=await (await openData('file-20261218-r20261223b')).arrayBuffer();
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
   if(hash!==book.sha||data.byteLength!==book.bytes)throw Error('integrity');
   const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.ms-excel'}));a.download=book.filename;
@@ -312,7 +312,7 @@ window.addEventListener('hashchange',()=>location.reload());
  try{
   const bytes=Uint8Array.from(atob(token.replace(/_/g,'/').replace(/-/g,'+')+'='),x=>x.charCodeAt(0));
   pass=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
-  book=await (await openData('table-20261218-r20261223')).json();
+  book=await (await openData('table-20261218-r20261223b')).json();
   menu();select(2);$('main').hidden=false;$('actions').hidden=false;$('status').hidden=true;
  }catch(e){$('info').textContent=e.name==='OperationError'?invalid:'工作表暂时未加载，请检查网络后重试。';$('retry').hidden=false}
 })();
